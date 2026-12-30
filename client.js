@@ -71,12 +71,37 @@ function routes(slug) {
   return { packageName, kind, actionSlot, bodySlot, route, demoAddress, selectedDemo, fileAddress, selectedSession, PANEL_URL };
 }
 
+// packages/kit-web/dist/harness-panel.js
+function observeHarnessPanel(frameTitle) {
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function")
+    return () => {
+    };
+  const reply = (event) => {
+    if (event.data?.type !== "yunfan:panel-visible" || !event.ports?.length || !event.source)
+      return;
+    const { x, y } = event.data;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1)
+      return;
+    const frame = [...document.querySelectorAll("iframe")].find((f) => f.title === frameTitle && f.contentWindow === event.source);
+    if (!frame || !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(event.origin) || new URL(frame.src).origin !== event.origin)
+      return;
+    const rect = frame.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width * x, rect.top + rect.height * y);
+    event.ports[0].postMessage(!document.hidden && hit === frame);
+    event.ports[0].close();
+  };
+  window.addEventListener("message", reply);
+  return () => window.removeEventListener("message", reply);
+}
+
 // packages/kit-web/dist/harness-update.js
 var FIRST_CHECK_MS = 6e4;
 var CHECK_EVERY_MS = 6 * 60 * 6e4;
 var BUSY_RETRY_MS = 6e4;
 var RETRY_AFTER_MS = 24 * 60 * 6e4;
 function keepHarnessPluginUpdated(ctx, { packageName, frameTitle }) {
+  const lifecycle = ctx;
+  lifecycle.effect?.(() => observeHarnessPanel(frameTitle), `${frameTitle} panel visibility`);
   const names = typeof packageName === "string" ? [packageName] : packageName;
   const inject2 = ctx.inject;
   if (typeof inject2 !== "function")

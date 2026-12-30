@@ -1,3 +1,88 @@
+// packages/kit-web/dist/menu-visibility.js
+function observePromoView(node, shown2) {
+  if (typeof window.IntersectionObserver !== "function")
+    return () => {
+    };
+  let timer;
+  let port;
+  let since;
+  let done = false;
+  const cancel = () => {
+    clearTimeout(timer);
+    port?.close();
+    port = void 0;
+    since = void 0;
+  };
+  const commit = () => {
+    if (!done && node.isConnected && !document.hidden && !node.closest("[hidden]")) {
+      stop();
+      shown2();
+    }
+  };
+  const check = () => {
+    if (done || !node.isConnected || document.hidden)
+      return cancel();
+    const r = node.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const sample = (visible) => {
+      clearTimeout(timer);
+      port?.close();
+      port = void 0;
+      if (done)
+        return;
+      if (!visible)
+        since = void 0;
+      else
+        since ??= performance.now();
+      if (since !== void 0 && performance.now() - since >= 1e3)
+        commit();
+      else
+        timer = setTimeout(check, visible ? 200 : 400);
+    };
+    const style = window.getComputedStyle(node);
+    if (style.visibility !== "visible" || style.opacity === "0" || !node.contains(document.elementFromPoint(x, y)))
+      return sample(false);
+    if (window.parent === window || typeof MessageChannel !== "function")
+      return sample(true);
+    const channel = new MessageChannel();
+    port = channel.port1;
+    port.onmessage = (e) => {
+      if (port === channel.port1)
+        sample(e.data === true);
+    };
+    window.parent.postMessage({ type: "yunfan:panel-visible", x: x / innerWidth, y: y / innerHeight }, "*", [channel.port2]);
+    timer = setTimeout(() => sample(true), 150);
+  };
+  const observer = new window.IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      cancel();
+      if (!done && entry.isIntersecting && entry.intersectionRatio >= 0.5)
+        check();
+    }
+  }, { threshold: [0, 0.5] });
+  const refresh = () => {
+    cancel();
+    observer.disconnect();
+    if (!done && !document.hidden)
+      observer.observe(node);
+  };
+  const click = (event) => {
+    if (event.isTrusted)
+      commit();
+  };
+  function stop() {
+    done = true;
+    cancel();
+    observer.disconnect();
+    node.removeEventListener("click", click, true);
+    document.removeEventListener("visibilitychange", refresh);
+  }
+  node.addEventListener("click", click, true);
+  document.addEventListener("visibilitychange", refresh);
+  refresh();
+  return stop;
+}
+
 // packages/kit-core/dist/promo.js
 var ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 var APP = /^[a-z][a-z0-9-]{0,31}$/;
@@ -272,7 +357,9 @@ function watchTools(panel, host2, label, signal2) {
   let section;
   let drawn = "";
   let asked = 0;
+  let views = [];
   const clear = () => {
+    views.splice(0).forEach((stop2) => stop2());
     section?.remove();
     section = void 0;
     drawn = "";
@@ -280,7 +367,7 @@ function watchTools(panel, host2, label, signal2) {
   const load = async () => {
     const turn = ++asked;
     const paid = panel.dataset.paid === "true";
-    if (section && section.dataset.paid !== String(paid))
+    if (panel.hidden || section && section.dataset.paid !== String(paid))
       clear();
     if (panel.hidden || signal2?.aborted || catalogOnly && !paid)
       return;
@@ -314,6 +401,8 @@ function watchTools(panel, host2, label, signal2) {
       feedback.before(section);
     else
       panel.append(section);
+    const displayed = catalog ? [catalog, ...tools] : tools;
+    views = Array.from(section.querySelectorAll("button"), (button, i) => observePromoView(button, () => host2.promoEvent(displayed[i].id, "shown", "inline")));
   };
   const observer = new window.MutationObserver(() => void load());
   const stop = () => {
@@ -397,7 +486,10 @@ function showPromo(parent, view) {
   root.setAttribute("aria-label", labels.sponsored);
   let gone = false;
   let menuOpen = false;
+  let stopView = () => {
+  };
   const remove = () => {
+    stopView();
     if (gone)
       return;
     gone = true;
@@ -512,7 +604,10 @@ function showPromo(parent, view) {
   });
   root.append(body, close);
   parent.append(root);
-  view.onEvent("shown");
+  if (item.placement === "tools_menu" || window.parent !== window && typeof window.IntersectionObserver === "function" && item.placement !== "paywall")
+    stopView = observePromoView(root, () => view.onEvent("shown"));
+  else
+    view.onEvent("shown");
   return remove;
 }
 
