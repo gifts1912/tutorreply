@@ -63,6 +63,9 @@
   background: var(--account-tint); color: var(--account-ink); font-size: 11px; font-weight: 600; line-height: 1.35; }
 
 .account-plan { margin: 12px 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+.account-plan:not(:has(> :not([hidden]))) { display: none; }
+.account-plan:not(:has(> :not([hidden]))) + .account-primary { padding-top: 12px; }
+.account-plan:not(:has(> :not([hidden]))) + .account-primary:not(:has(> :not([hidden]))) + :is(.account-feedback-bar, .account-actions) { border-top: 0; }
 .account-plan-status[hidden], .account-perks[hidden], .account-menu-item[hidden], .link-btn[hidden], .account-usage[hidden], .upgrade-usage[hidden] { display: none !important; }
 .account-usage { margin: 5px 0 0 14px; font-size: 11.5px; font-weight: 560; color: var(--account-ink); line-height: 1.4; font-variant-numeric: tabular-nums; }
 .account-plan-status { border-radius: 10px; padding: 10px 12px;
@@ -94,7 +97,9 @@
 
 #account-panel .account-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px; padding: 6px 8px; margin: 0; border-top: 1px solid var(--ui-border); background: color-mix(in srgb, var(--ui-subtle) 50%, transparent); }
 #account-panel .account-actions[hidden] { display: none; }
-.account-menu-item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 30px; padding: 0 8px; box-sizing: border-box;
+/* A label that needs two lines in a narrow panel (the refund confirmation) gets them: a fixed height cut it off. */
+.account-menu-item { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 30px; padding: 4px 8px; box-sizing: border-box;
+  line-height: 1.25; text-align: center;
   border: none; border-radius: 6px; background: transparent; color: var(--ui-muted); font-size: 12px; font-weight: 520;
   user-select: none; -webkit-user-select: none;
   cursor: pointer; transition: background .12s ease, color .12s ease; }
@@ -162,9 +167,29 @@
 .account-perks .product-showcase-link { margin: 10px 0 0; padding: 7px 10px; font-size: 12px; }
 .product-showcase-link[hidden] { display: none; }
 .upgrade-buy { display: flex; flex-wrap: wrap; gap: 10px; }
-.bundle-offer-link { flex: 1 0 100%; text-align: center; font-size: 12px; font-weight: 560; color: var(--ui-primary); text-decoration: none; padding: 4px 6px; border-radius: 6px; transition: background .12s ease; }
-.bundle-offer-link:hover { background: color-mix(in srgb, var(--ui-primary) 9%, transparent); text-decoration: underline; }
-.bundle-offer-link[hidden] { display: none; }
+/* A recommended product (src/notehandoff.ts), at the paywall under the purchase and in the account panel: one target, with an
+   arrow at its end that says it opens something. The cards that appear by themselves wear the same look, `.yf-promo` in promo.css. */
+.bundle-card { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 7px; gap: 11px 12px; align-items: center; margin: 14px 0 0; padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 32%, var(--ui-border)); border-radius: 12px; color: var(--ui-text); text-decoration: none;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ui-primary) 13%, var(--ui-solid)), color-mix(in srgb, var(--ui-primary) 4%, var(--ui-solid)));
+  transition: border-color .12s ease, box-shadow .12s ease; }
+.bundle-card[hidden] { display: none; }
+.bundle-card:hover { border-color: var(--ui-primary); box-shadow: 0 4px 16px color-mix(in srgb, var(--ui-primary) 18%, transparent); }
+.bundle-card:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+/* Its own size, line breaks and strokes, whatever the page says about every button or svg. */
+.bundle-card, .yf-promo { white-space: normal; }
+.bundle-card-icon { display: block; box-sizing: border-box; width: 40px; height: 40px; border-radius: 10px; stroke: none; }
+.bundle-card-letter { display: grid; place-items: center; width: 40px; height: 40px; font-size: 18px; font-weight: 700; color: var(--ui-solid); background: var(--ui-primary); }
+.bundle-card::after { content: ""; width: 6px; height: 6px; border: solid var(--ui-muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); transition: border-color .12s ease; }
+.bundle-card:hover::after { border-color: var(--ui-primary); }
+.bundle-card-text { min-width: 0; overflow-wrap: anywhere; }
+.bundle-card-text > :is(strong, span:not(.bundle-card-tag)) { display: block; }
+.bundle-card-text > strong { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.bundle-card-text > span:not(.bundle-card-tag) { margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--ui-muted); }
+/* Floated, so the title wraps around it whatever its length in this language. It stays out of the arrow's column: in a
+   card with one line of text the two would touch. */
+.bundle-card-tag { float: right; margin: 0 0 0 8px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; line-height: 1.5; color: var(--ui-muted); background: color-mix(in srgb, var(--ui-muted) 14%, transparent); }
+.upgrade-card:has(.phone-sign-in, .wechat-pay) .bundle-card { display: none; }
 
 /* The paywall where Pro can be bought (AccountUi.topFeatures): main features first, price and button pinned to the bottom of the card. */
 .upgrade-card--short { max-width: 420px; padding: 20px 20px 16px; }
@@ -178,7 +203,7 @@
 .upgrade-more { margin: 0 0 6px 19px; }
 /* Paying or signing in: only that step, so the code to scan or the form starts at the top of a narrow panel. */
 .upgrade-card--short:has(.phone-sign-in, .wechat-pay) :is(.upgrade-close, .upgrade-head, #trial-expired-message, #trial-status, .upgrade-usage, .upgrade-locked, .upgrade-more,
-  .product-showcase-link, .upgrade-promo, .upgrade-fallback-wrap, .upgrade-feedback-wrap) { display: none; }
+  .upgrade-fallback-wrap, .upgrade-feedback-wrap) { display: none; }
 .upgrade-card--short:has(.phone-sign-in, .wechat-pay) { padding: 12px; }
 .upgrade-card.upgrade-card--short :is(.phone-sign-in, .wechat-pay) { margin: 0; padding: 8px; border: 0; background: none; }
 .upgrade-card--short .upgrade-buy { position: sticky; bottom: -16px; z-index: 1; flex-direction: column; align-items: stretch; gap: 7px;
@@ -187,36 +212,10 @@
 .upgrade-card--short .upgrade-buy .buy { flex: none; width: 100%; min-height: 42px; }
 .upgrade-card--short .upgrade-buy #upgrade-sign-in { min-height: 0; padding: 3px 6px; border: 0; background: none; box-shadow: none; color: var(--ui-primary); font-size: 12.5px; }
 .upgrade-card--short .upgrade-buy #upgrade-sign-in:hover { text-decoration: underline; }
-/* The recommendation stays outside the pinned purchase area and follows the host's text contrast. */
-.upgrade-promo[hidden], .upgrade-promo:empty { display: none; }
-.upgrade-promo { --yf-promo-menu-bg: var(--ui-solid); --yf-promo-border: var(--ui-border);
-  --yf-promo-accent: color-mix(in srgb, var(--ui-text) 55%, var(--ui-primary)); }
-.upgrade-promo .yf-promo-paywall { align-items: flex-start; padding: 11px 32px 8px 12px; margin: 10px 0 0; gap: 10px;
-  background: color-mix(in srgb, var(--ui-primary) 4%, var(--ui-solid)); color: var(--ui-text); text-align: left; }
-.upgrade-promo .yf-promo-icon { position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px;
-  background: color-mix(in srgb, var(--ui-primary) 14%, var(--ui-solid)); border-radius: 9px; overflow: hidden;
-  font: 700 17px/1 system-ui, sans-serif; color: var(--yf-promo-accent); }
-.upgrade-promo .yf-promo-image { position: absolute; inset: 0; background: var(--ui-solid); object-fit: contain; }
-.upgrade-promo .yf-promo-head { align-items: center; gap: 6px; flex-wrap: nowrap; }
-.upgrade-promo .yf-promo-tag { order: 1; font-size: 10px; padding: 0 4px; border-color: var(--ui-border-strong); color: var(--ui-muted); opacity: 1; }
-.upgrade-promo .yf-promo-title, .upgrade-promo .yf-promo-text { display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
-.upgrade-promo .yf-promo-title { font-size: 13px; font-weight: 650; line-height: 1.4; }
-.upgrade-promo .yf-promo-text { margin: 3px 0 0; color: color-mix(in srgb, var(--ui-text) 35%, var(--ui-muted)); opacity: 1; font-size: 12px; }
-.upgrade-promo .yf-promo-actions { margin-top: 3px; justify-content: space-between; flex-wrap: nowrap; }
-.upgrade-promo .yf-promo-cta { display: flex; align-items: center; min-width: 0; padding: 2px 0; color: var(--yf-promo-accent); font-size: 12px; font-weight: 600;
-  background: none; box-shadow: none; white-space: normal; overflow-wrap: anywhere; text-align: left; }
-.upgrade-promo .yf-promo-cta:hover { text-decoration: underline; }
-.upgrade-promo .yf-promo-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.upgrade-promo .yf-promo-arrow { margin-inline-start: 5px; }
-.upgrade-promo .yf-promo-menu { min-width: 0; max-width: calc(100% + 22px); box-sizing: border-box; }
-.upgrade-promo .yf-promo-menu-item { white-space: normal; overflow-wrap: anywhere; }
 .upgrade-price { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: var(--ui-text); font-variant-numeric: tabular-nums; }
 .upgrade-assure { margin: 0; text-align: center; text-wrap: balance; font-size: 12px; color: var(--ui-muted); }
-.upgrade-card--short .product-showcase-link { margin: 8px 0 0; padding: 4px; border: 0; background: none; font-size: 12px; }
-.upgrade-card--short .product-showcase-link[hidden] { display: none; }
 
-.upgrade-buy[hidden], .upgrade-features[hidden], .upgrade-close[hidden], .buy[hidden] { display: none; }
+.upgrade-buy[hidden], .upgrade-features[hidden], .upgrade-close[hidden], .buy[hidden], .pro-pill[hidden] { display: none; }
 .upgrade-card:has(.phone-sign-in, .wechat-pay) :is(.upgrade-buy, #upgrade-account-actions) { display: none; }
 
 .buy { flex: 1; min-height: 40px; padding: 8px 14px; font-weight: 600; letter-spacing: -.005em; border-radius: 8px;
@@ -261,8 +260,8 @@
 .phone-input-icon { position: absolute; left: 9px; pointer-events: none; color: var(--ui-muted); }
 #sign-in-phone { flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 0; border: none; background: transparent;
   font-size: 12.5px; font-variant-numeric: tabular-nums; outline: none; }
-#sign-in-phone::placeholder { font-size: 11.8px; color: color-mix(in srgb, var(--ui-muted) 72%, transparent); }
-#sign-in-code::placeholder { color: color-mix(in srgb, var(--ui-muted) 72%, transparent); }
+#sign-in-phone::placeholder { font-size: 11.8px; color: var(--ui-muted); }
+#sign-in-code::placeholder { color: var(--ui-muted); }
 
 .phone-code-row { display: flex; align-items: center; gap: 4px; height: 38px; box-sizing: border-box;
   border: 1px solid var(--ui-border-strong); border-radius: 9px; background: var(--ui-solid);
@@ -279,11 +278,17 @@
   font-size: 12.5px; font-variant-numeric: tabular-nums; outline: none;
   transition: border-color .14s ease, box-shadow .14s ease; }
 #sign-in-wechat-tx:focus { border-color: var(--ui-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-primary) 16%, transparent); }
-#sign-in-wechat-tx::placeholder { color: color-mix(in srgb, var(--ui-muted) 72%, transparent); }
-#wechat-tx-field[hidden], .phone-wechat-tx-toggle[hidden], .wechat-pay-sign-in[hidden] { display: none; }
-.phone-wechat-tx-toggle, .wechat-pay-sign-in { justify-self: center; font-size: 11.5px; padding: 2px 6px; text-align: center; }
+#sign-in-wechat-tx::placeholder { color: var(--ui-muted); }
+#wechat-tx-field[hidden], .phone-wechat-tx-toggle[hidden], .wechat-pay-sign-in[hidden], .wechat-pay-switch[hidden] { display: none; }
+.phone-wechat-tx-toggle, .wechat-pay-sign-in, .wechat-pay-switch { justify-self: center; font-size: 11.5px; padding: 2px 6px; text-align: center; }
+.wechat-pay-switch { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-primary) 9%, var(--ui-solid));
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 24%, var(--ui-border)); }
+.wechat-pay-switch:hover:not(:disabled) { background: color-mix(in srgb, var(--ui-primary) 15%, var(--ui-solid)); text-decoration: none; }
 #send-phone-code { flex: none; height: 28px; padding: 0 8.5px; border: none; border-radius: 7px;
-  background: color-mix(in srgb, var(--ui-primary) 11%, transparent); color: var(--ui-primary);
+  background: color-mix(in srgb, var(--ui-primary) 11%, transparent);
+  /* A step toward the text color: the brand blue on its own tint is 4.0:1, under the 4.5:1 small text needs. */
+  color: color-mix(in srgb, var(--ui-primary) 82%, var(--ui-text));
   user-select: none; -webkit-user-select: none;
   font-size: 12px; font-weight: 560; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer;
   transition: background .12s ease, color .12s ease; }
@@ -320,7 +325,7 @@
 .popup-fallback-link, .popup-copy-link { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px;
   border-radius: 6px; font-size: 11.5px; font-weight: 560; text-decoration: none; cursor: pointer;
   transition: background .12s ease, border-color .12s ease; }
-.popup-fallback-link { background: var(--ui-primary); color: #fff; border: 1px solid transparent; }
+.popup-fallback-link { background: #2563eb; color: #fff; border: 1px solid #2563eb; }
 .popup-fallback-link:hover { filter: brightness(1.06); }
 .popup-copy-link { background: var(--ui-solid); color: var(--ui-text); border: 1px solid var(--ui-border-strong); }
 .popup-copy-link:hover { background: var(--ui-hover); }
@@ -344,16 +349,41 @@
 .wechat-pay-stage { position: relative; justify-self: center; width: 184px; height: 184px; padding: 8px; box-sizing: border-box;
   border-radius: 12px; background: #fff; border: 1px solid rgba(15, 23, 42, .1);
   box-shadow: 0 4px 16px rgba(15, 23, 42, .06); display: flex; align-items: center; justify-content: center; }
+/* Center a QR above the toolbar instead of fitting it into the space left
+   below a wrapped header. Override the account button's inline right offset. */
+#account-panel:has(.wechat-pay[data-mode="qr"]) {
+  position: fixed; inset: 0 !important; margin: auto; height: fit-content; max-height: calc(100dvh - 16px);
+  animation: none; color: var(--ui-text); overscroll-behavior: contain;
+}
+#account-panel[popover]::backdrop { background: rgba(15, 20, 30, .4); pointer-events: none; }
+#upgrade .upgrade-card:has(.wechat-pay[data-mode="qr"]) > :not(#upgrade-phone-slot) { display: none; }
+#upgrade .upgrade-card:has(.wechat-pay[data-mode="qr"]) { padding: 0; max-height: 100%; }
+#upgrade .upgrade-card .wechat-pay[data-mode="qr"] { margin: 0; border: 0; background: none; }
+.wechat-pay[data-mode="qr"] .wechat-pay-stage { width: min(184px, 100%, 68dvh); height: auto; aspect-ratio: 1; }
+.wechat-pay[data-mode="qr"] .wechat-pay-product { min-width: 0; overflow-wrap: anywhere; }
+@media (max-height: 520px) {
+  #account-panel .wechat-pay[data-mode="qr"], #upgrade .upgrade-card .wechat-pay[data-mode="qr"] { gap: 6px; padding: 9px; }
+  .wechat-pay[data-mode="qr"] .wechat-pay-sub { display: none; }
+  .wechat-pay[data-mode="qr"] .wechat-pay-meta { padding: 4px 8px; }
+}
 .card-pay-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.card-pay-frame { display: block; width: 100%; height: 560px; border: 0; border-radius: 10px; background: #fff; color-scheme: light; }
+.card-pay-frame { display: block; width: 100%; height: min(500px, calc(100dvh - 200px)); min-height: 360px; border: 0; border-radius: 10px; background: #fff; color-scheme: light; }
+/* Their page follows the colour scheme it is given: in a dark panel it draws itself dark instead of as a white slab. */
+:root.dark .card-pay-frame { background: #0d0d0d; color-scheme: dark; }
 .card-pay-form[hidden], .card-pay-loading[hidden], #card-pay-btn[hidden] { display: none; }
-.wechat-pay[data-step="loading"] .card-pay-frame { height: 1px !important; opacity: 0; }
-.wechat-pay[data-step="browser"] .card-pay-form { display: none; }
+/* While it loads, the form is out of sight but keeps its full height: their page measures itself against the height it is
+   given, and one held at 1px reported that as its size and stayed scrolled to its last line. */
+.wechat-pay[data-step="loading"]:not([data-alive]) .card-pay-form { height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wechat-pay[data-step="loading"][data-alive] .card-pay-loading { padding: 6px 8px; }
+/* A form the browser was offered for may only be slow: it stays in the page, out of sight, and is shown when it gets
+   ready. Taken out of the layout (display: none) its page stops loading. */
+.wechat-pay[data-step="browser"] .card-pay-form { height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .card-pay-loading { margin: 0; padding: 28px 8px; text-align: center; font-size: 12.5px; color: var(--ui-muted); }
 .card-pay-link { justify-self: center; font-size: 11.5px; padding: 2px 6px; }
 .card-pay-stage .buy { width: 100%; min-height: 40px; font-size: 13px; border-radius: 9px; }
 .wechat-pay[data-mode="card"] .wechat-pay-icon { background: color-mix(in srgb, var(--ui-primary) 12%, transparent); color: var(--ui-primary); }
-.wechat-pay[data-mode="card"] .wechat-pay-status { background: color-mix(in srgb, var(--ui-primary) 10%, transparent); color: var(--ui-primary); }
+.wechat-pay[data-mode="card"] .wechat-pay-status { background: color-mix(in srgb, var(--ui-primary) 10%, transparent); color: #1d4ed8; }
+:root.dark .wechat-pay[data-mode="card"] .wechat-pay-status { color: #93c5fd; }
 .wechat-pay[data-mode="card"] .wechat-pay-dot { background: var(--ui-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-primary) 22%, transparent); }
 #wechat-pay-qr { display: block; width: 100%; height: 100%; border-radius: 4px; image-rendering: pixelated; }
 .wechat-pay-expired { position: absolute; inset: 0; border-radius: 12px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(2px);
@@ -361,7 +391,7 @@
 .wechat-refresh-btn { padding: 5px 12px; border-radius: 6px; border: none; background: #07c160; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
 .wechat-refresh-btn:hover:not(:disabled) { background: #06ad56; }
 .wechat-pay-status { display: inline-flex; align-items: center; justify-content: center; gap: 6px; justify-self: center;
-  padding: 3px 10px; border-radius: 999px; background: rgba(7, 193, 96, .1); color: #059669;
+  padding: 3px 10px; border-radius: 999px; background: rgba(7, 193, 96, .1); color: #047857;
   font-size: 11.5px; font-weight: 560; font-variant-numeric: tabular-nums; }
 :root.dark .wechat-pay-status { background: rgba(16, 185, 129, .16); color: #34d399; }
 .wechat-pay-dot { width: 6px; height: 6px; border-radius: 50%; background: #07c160; box-shadow: 0 0 0 2px rgba(7, 193, 96, .22); }
@@ -371,7 +401,7 @@
 .account-unread-dot { position: absolute; top: -1px; right: -1px; width: 7px; height: 7px; border-radius: 50%;
   background: #2563eb; border: 1.5px solid var(--ui-solid); pointer-events: none; }
 .account-unread-dot[hidden], .account-feedback-bar[hidden], .account-feedback-pill[hidden],
-.upgrade-fallback-wrap[hidden], .upgrade-feedback-wrap[hidden], #yunfan-feedback[hidden], #yunfan-review-banner[hidden],
+.upgrade-fallback-wrap[hidden], .upgrade-feedback-wrap[hidden], #yunfan-feedback[hidden], #yunfan-review-banner[hidden], #yunfan-aha-nudge[hidden],
 .yf-fb-body[hidden], .yf-fb-list[hidden], .yf-fb-thread-view[hidden], .yf-fb-zoom[hidden],
 .yf-fb-add-img[hidden], .yf-fb-field[hidden], .yf-fb-note[hidden] { display: none !important; }
 
@@ -479,17 +509,22 @@
 .yf-rev-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--ui-border-strong);
   background: var(--ui-subtle); color: var(--ui-text); font-size: 12px; font-weight: 600; cursor: pointer; }
 .yf-rev-btn:hover { background: var(--ui-hover); }
-.yf-rev-btn--good { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
-.yf-rev-btn--good:hover { filter: brightness(1.06); background: var(--ui-primary); }
+.yf-rev-btn--good { background: #2563eb; border-color: #2563eb; color: #fff; }
+.yf-rev-btn--good:hover { filter: brightness(1.06); background: #2563eb; }
 .yf-rev-close { border: none; background: transparent; color: var(--ui-muted); font-size: 16px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+.yf-aha-nudge { padding: 11px 36px 11px 14px; }
+.yf-aha-nudge .yf-rev-close { position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; padding: 0; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
+.yf-aha-nudge .yf-rev-close:hover { background: var(--ui-hover); color: var(--ui-text); }
+body:has(#yunfan-aha-nudge:not([hidden])) { padding-bottom: 116px; }
 
 /* Built-in demo results (showDemoNote): a quiet strip above the result of a product's own example. */
 .yunfan-demo-note { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 10px; padding: 7px 10px; border-radius: 8px;
   background: color-mix(in srgb, var(--ui-primary, #336df4) 7%, var(--ui-subtle, #f5f6f8)); border: 1px dashed color-mix(in srgb, var(--ui-primary, #336df4) 30%, var(--ui-border, #d9dce3));
   color: var(--ui-text, inherit); font-size: 12.5px; line-height: 1.45; }
-.yunfan-demo-badge { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--ui-primary, #336df4); color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .02em; }
-.yunfan-demo-hint { flex: 1 1 180px; min-width: 0; color: var(--ui-muted, inherit); }
-.yunfan-demo-action { flex: none; border: none; background: none; padding: 2px 4px; border-radius: 4px; color: var(--ui-primary, #336df4); font: inherit; font-weight: 600; cursor: pointer; }
+.yunfan-demo-badge { flex: none; padding: 1px 7px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+.yunfan-demo-hint { flex: 1 1 180px; min-width: 0; color: color-mix(in srgb, var(--ui-text, #1f2328) 76%, var(--ui-muted, #656d76)); }
+.yunfan-demo-action { flex: none; border: none; background: none; padding: 2px 4px; border-radius: 4px; color: #2457d6; font: inherit; font-weight: 600; cursor: pointer; }
+:root.dark .yunfan-demo-action { color: #8ab4ff; }
 .yunfan-demo-action:hover { text-decoration: underline; }
 .yunfan-demo-action:focus-visible { outline: 2px solid var(--ui-primary, #336df4); outline-offset: 2px; }
 
@@ -508,128 +543,81 @@
 .new-version-close { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; padding: 0; border: none; border-radius: 6px;
   background: transparent; color: var(--ui-muted); font-size: 17px; line-height: 1; cursor: pointer; }
 
-/* A cross-promotion recommendation (web/src/promo.ts). It sits in the page's flow and never covers the content.
-   Colours come from --yf-promo-* variables so a plugin can match its own theme. */
+.upgrade-card:has(.phone-sign-in, .wechat-pay) :is(.upgrade-promo, #upgrade-product-page), .upgrade-promo[hidden], #upgrade-product-page[hidden] { display: none; }
+.upgrade-promo .yf-promo { padding: 10px; margin-top: 10px; }
+.upgrade-promo .yf-promo-text { -webkit-line-clamp: 2; }
+.upgrade-promo .yf-promo-cta { display: block; margin-top: 4px; color: var(--ui-primary); font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#account-panel .account-catalog + p { margin-top: 8px; }
+
+/* A cross-promotion recommendation (src/promo.ts), the same look as `.bundle-card` in account.css: icon, title and a line
+   under it, clicked as a whole. In the corner of the card are the tag that says it is a promotion, the menu and ×.
+   Colours come from the page's own (`--ui-*`), or from --yf-promo-* variables where a plugin sets them. */
 .yf-promo {
+  --promo-accent: var(--yf-promo-accent, var(--ui-primary, #2563eb));
+  --promo-solid: var(--ui-solid, Canvas);
   position: relative;
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
   margin: 12px 0 0;
-  padding: 12px 36px 12px 14px;
-  border: 1px solid var(--yf-promo-border, rgba(127, 127, 127, 0.35));
-  border-radius: 10px;
-  background: var(--yf-promo-bg, rgba(127, 127, 127, 0.08));
+  padding: 14px 10px 14px 14px;
+  border: 1px solid color-mix(in srgb, var(--promo-accent) 32%, var(--ui-border, rgba(127, 127, 127, 0.35)));
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--promo-accent) 13%, var(--promo-solid)), color-mix(in srgb, var(--promo-accent) 4%, var(--promo-solid))) var(--promo-solid);
   color: inherit;
   font-size: 13px;
   line-height: 1.5;
+  text-align: left;
+  transition: border-color 0.12s ease;
 }
-.yf-promo-popup { padding: 16px 40px 16px 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
+.yf-promo:has(.yf-promo-open:hover) { border-color: var(--promo-accent); }
+.yf-promo-popup { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); }
 
-/* banner: a picture on top, shown whole in the room its own ratio reserves. */
-.yf-promo-banner { flex-direction: column; gap: 10px; padding: 0 0 14px; overflow: hidden; }
-.yf-promo-media { width: 100%; aspect-ratio: var(--yf-promo-ratio, 16 / 9); background: var(--yf-promo-media-bg, rgba(127, 127, 127, 0.12)); }
-.yf-promo-image { display: block; width: 100%; height: 100%; object-fit: contain; }
-.yf-promo-banner .yf-promo-body { width: 100%; box-sizing: border-box; padding: 0 40px 0 16px; }
-
-.yf-promo-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.yf-promo-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-.yf-promo-tag {
-  flex: none;
-  padding: 0 6px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-size: 11px;
-  opacity: 0.65;
-}
-.yf-promo-title { font-size: 14px; min-width: 0; }
-.yf-promo-text { margin: 4px 0 0; opacity: 0.85; }
-/* A card is a note in a corner, whatever the backend wrote: the longest title takes two lines and the longest text
-   four, the rest is cut with an ellipsis (the whole text is in the element's tooltip). */
-.yf-promo-popup .yf-promo-title, .yf-promo-popup .yf-promo-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
-.yf-promo-popup .yf-promo-title { -webkit-line-clamp: 2; }
-.yf-promo-popup .yf-promo-text { -webkit-line-clamp: 4; }
-/* The picture's room is capped (not the picture inside it, which left an empty band under it), wherever the card sits. */
-.yf-promo-popup .yf-promo-media { max-height: 150px; }
-/* A narrow or short panel (an editor's side panel, DeepSeek Harness): a smaller card with no picture and two lines of
-   text, so it takes as little of the page as a note can, whether it floats in a corner or sits in the page's flow. */
+/* The button that opens the product's page: over the whole card, with the corner above it. */
+.yf-promo-open { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.yf-promo-body { min-width: 0; overflow-wrap: anywhere; }
+/* A card is a note, whatever the backend wrote: the longest title takes two lines and the longest text three, the rest is
+   cut with an ellipsis (the whole text is in the card's tooltip). */
+.yf-promo-title, .yf-promo-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.yf-promo-title { font-size: 14px; font-weight: 700; line-height: 1.35; -webkit-line-clamp: 2; }
+.yf-promo-text { margin: 3px 0 0; padding-right: 4px; font-size: 12.5px; line-height: 1.45; opacity: 0.85; -webkit-line-clamp: 3; }
 @media (max-width: 640px), (max-height: 520px) {
-  .yf-promo-popup { padding: 12px 36px 12px 14px; }
-  .yf-promo-popup .yf-promo-media { display: none; }
-  .yf-promo-popup.yf-promo-banner { gap: 0; }
-  .yf-promo-popup.yf-promo-banner .yf-promo-body { padding: 0; }
-  .yf-promo-popup.yf-promo-banner .yf-promo-close { background: none; }
-  .yf-promo-popup .yf-promo-text { -webkit-line-clamp: 2; }
-  .yf-promo-popup .yf-promo-actions { margin-top: 8px; }
-}
-.yf-promo-actions { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-
-/* row: one line of text and the button, taking its own room. */
-.yf-promo-row .yf-promo-text { display: inline; margin: 0; }
-.yf-promo-row .yf-promo-actions { margin-top: 6px; }
-
-.yf-promo-cta {
-  padding: 5px 14px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--yf-promo-accent, #2563eb);
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
+  .yf-promo { padding-top: 12px; padding-bottom: 12px; }
 }
 
-.yf-promo-more, .yf-promo-close {
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  opacity: 0.6;
-}
-.yf-promo-more { min-height: 24px; padding: 2px 8px; border-radius: 6px; font-size: 16px; line-height: 1; letter-spacing: 1px; }
-.yf-promo-close { position: absolute; top: 5px; right: 7px; min-width: 24px; min-height: 24px; padding: 2px 6px; font-size: 18px; line-height: 1; }
-.yf-promo-banner .yf-promo-close { background: var(--yf-promo-bg, rgba(127, 127, 127, 0.2)); border-radius: 6px; }
-.yf-promo-more:hover, .yf-promo-close:hover, .yf-promo-more[aria-expanded="true"] { opacity: 1; }
-.yf-promo-more:hover, .yf-promo-more[aria-expanded="true"] { background: rgba(127, 127, 127, 0.18); }
+/* Floated, so the title keeps clear of it whatever the tag's length in this language. */
+.yf-promo-corner { position: relative; z-index: 2; float: right; display: flex; align-items: center; height: 24px; margin: -5px 0 -2px 8px; }
+.yf-promo-tag { margin-right: 4px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; line-height: 1.5; opacity: 0.75; background: rgba(127, 127, 127, 0.18); pointer-events: none; }
+.yf-promo-more, .yf-promo-close { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; line-height: 1; cursor: pointer; opacity: 0.6; }
+.yf-promo-more { font-size: 15px; }
+.yf-promo-close { font-size: 18px; }
+.yf-promo-more:hover, .yf-promo-close:hover, .yf-promo-more[aria-expanded="true"] { opacity: 1; background: rgba(127, 127, 127, 0.18); }
 
-/* The choices that silence more than this card, kept apart from the main button. */
+/* The choice that silences more than this card. */
 .yf-promo-menu {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 6px);
-  z-index: 1;
+  right: 0;
+  top: calc(100% + 4px);
   display: flex;
   flex-direction: column;
   width: max-content;
-  min-width: 190px;
   max-width: min(280px, calc(100vw - 48px));
   padding: 4px;
   border: 1px solid var(--yf-promo-border, rgba(127, 127, 127, 0.35));
   border-radius: 8px;
-  background: var(--yf-promo-menu-bg, var(--yf-promo-bg, Canvas));
+  background: var(--yf-promo-menu-bg, var(--promo-solid));
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 .yf-promo-menu[hidden] { display: none; }
-.yf-promo-menu-item {
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 5px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
+.yf-promo-menu-item { padding: 6px 10px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .yf-promo-menu-item:hover, .yf-promo-menu-item:focus-visible { background: rgba(127, 127, 127, 0.18); outline: none; }
-.yf-promo-cta:focus-visible, .yf-promo-more:focus-visible, .yf-promo-close:focus-visible { outline: 2px solid var(--yf-promo-accent, #2563eb); outline-offset: 2px; }
+.yf-promo :is(.yf-promo-open, .yf-promo-more, .yf-promo-close):focus-visible { outline: 2px solid var(--promo-accent); outline-offset: 1px; }
 
 /* The "more tools" entries in the account panel (src/more-tools.ts). */
-:is(#account-panel, .yf-tools-panel) .account-tools { padding: 8px 10px 10px; border-top: 1px solid var(--ui-border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
-:is(#account-panel, .yf-tools-panel) .account-tools p { margin: 0 8px 2px; font-size: 11px; color: var(--ui-muted); }
-:is(#account-panel, .yf-tools-panel) .account-tools button { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 2px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--ui-text); font: inherit; text-align: left; cursor: pointer; }
-:is(#account-panel, .yf-tools-panel) .account-tools button:hover, :is(#account-panel, .yf-tools-panel) .account-tools button:focus-visible { background: var(--ui-hover); }
-:is(#account-panel, .yf-tools-panel) .account-tools strong { font-size: 12.5px; font-weight: 600; }
-:is(#account-panel, .yf-tools-panel) .account-tools span { font-size: 11.5px; line-height: 1.45; color: var(--ui-muted); }
+#account-panel .account-tools { padding: 8px 10px 10px; border-top: 1px solid var(--ui-border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+#account-panel .account-tools p { margin: 0 8px 2px; font-size: 11px; color: var(--ui-muted); }
+#account-panel .bundle-card { box-sizing: border-box; width: 100%; margin: 4px 0; padding: 12px; font: inherit; text-align: left; cursor: pointer; }
 #account-panel:has(.phone-sign-in, .wechat-pay) > .account-tools { display: none; }
 
 /* A slot that keeps its card in view: put `class="yf-promo-dock"` on the element a page gives to `createPromoMoments`
@@ -648,6 +636,15 @@ body:has(#account-panel:not([hidden])) .yf-promo-dock, body:has(#upgrade:not([hi
   .yf-promo-dock { max-width: min(340px, calc(100% - 16px)); }
 }
 
+/* The one a new user is meant to see (src/promo-welcome.ts): at the top in the middle, under the page's bar, a little
+   larger and with the accent as its edge. Its top is set by the script. */
+.yf-promo-welcome { position: fixed; z-index: 38; left: 50%; transform: translateX(-50%); width: min(480px, calc(100vw - 24px)); color: var(--ui-text, CanvasText);
+  --yf-promo-bg: var(--ui-solid, Canvas); --yf-promo-accent: var(--ui-primary, #2563eb); }
+.yf-promo-welcome .yf-promo.yf-promo { margin: 0; border-color: var(--yf-promo-accent); box-shadow: 0 10px 36px rgba(0, 0, 0, 0.2); }
+.yf-promo-welcome .yf-promo .yf-promo-title { font-size: 15.5px; }
+.yf-promo-welcome .yf-promo .yf-promo-text { font-size: 13.5px; }
+body:has(#account-panel:not([hidden])) .yf-promo-welcome, body:has(#upgrade:not([hidden])) .yf-promo-welcome { visibility: hidden; }
+
 .yf-tools-toggle {
   border: 1px solid var(--ui-border); background: var(--ui-solid); color: var(--ui-text);
   font: inherit; border-radius: 7px; padding: 4px 10px; white-space: nowrap; cursor: pointer;
@@ -661,31 +658,28 @@ body:has(#account-panel:not([hidden])) .yf-promo-dock, body:has(#upgrade:not([hi
 }
 .yf-tools-panel .account-tools { border-top: 0; }
 
-/* One catalog card in paid account panels, in place of the same entry in the tools list. */
-#account-panel .account-tools .account-catalog {
-  grid-template-columns: 32px minmax(0, 1fr) 16px; align-items: center; column-gap: 10px;
-  border-radius: 10px; padding: 11px 12px; border: 1px solid var(--ui-border);
-  background: color-mix(in srgb, var(--ui-primary) 5%, var(--ui-solid)); color: var(--ui-text);
+#account-panel .account-promo-pref:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 16px; font-size: 12px; color: var(--ui-muted); border-top: 1px solid var(--ui-border);
 }
-#account-panel .account-catalog + p { margin-top: 8px; }
-#account-panel .account-catalog:hover, #account-panel .account-catalog:focus-visible {
-  border-color: var(--ui-border-strong); background: var(--ui-hover);
+#account-panel .account-promo-pref select {
+  max-width: 55%; padding: 4px 6px; font: inherit; color: inherit; background: transparent;
+  border-radius: 6px; border: 1px solid var(--ui-border);
 }
-#account-panel .account-catalog .account-catalog-icon {
-  display: grid; place-items: center; grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 9px;
-  background: color-mix(in srgb, var(--ui-primary) 14%, var(--ui-solid));
-  color: color-mix(in srgb, var(--ui-text) 55%, var(--ui-primary));
+#account-panel:has(.phone-sign-in, .wechat-pay) > .account-promo-pref:not([hidden]) { display: none; }
+
+/* The standalone menu sits outside the account panel and inherits the host's button styles. */
+.yf-tools-panel .account-tools { display: grid; gap: 6px; padding: 7px; }
+.yf-tools-panel .account-tools > button {
+  position: relative; display: grid; gap: 4px; width: 100%; padding: 11px 30px 11px 12px;
+  border: 1px solid var(--ui-border, #8884); border-radius: 8px; margin: 0;
+  text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer;
+  background: var(--ui-solid, Canvas); color: var(--ui-text, CanvasText); font: inherit;
 }
-#account-panel .account-catalog-icon::before {
-  content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor;
-  box-shadow: 9px 0, 0 9px, 9px 9px; transform: translate(-4.5px, -4.5px);
-}
-#account-panel .account-catalog .account-catalog-arrow { grid-column: 3; grid-row: 1 / 3; font-size: 16px; color: var(--ui-text); }
-#account-panel .account-catalog strong, #account-panel .account-catalog span:not([aria-hidden]) {
-  grid-column: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-  overflow: hidden; white-space: normal; overflow-wrap: anywhere;
-}
-#account-panel .account-catalog span:not([aria-hidden]) { color: color-mix(in srgb, var(--ui-text) 30%, var(--ui-muted)); }
+.yf-tools-panel .account-tools > button:is(:hover,:focus-visible) { background: var(--ui-hover, #8882); }
+.yf-tools-panel .account-tools strong { font-size: 14px; font-weight: 650; line-height: 1.4; }
+.yf-tools-panel .account-tools span { font-size: 13px; font-weight: 400; line-height: 1.5; opacity: .82; }
+.yf-tools-panel .account-tools > button::after { content: "↗"; position: absolute; top: 8px; right: 11px; opacity: .75; }
 
 :root {
   --accent: #146859;

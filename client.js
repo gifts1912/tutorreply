@@ -29,6 +29,14 @@ module.exports = __toCommonJS(client_exports);
 // packages/kit-studio/dist/client.js
 var import_react = require("react");
 
+// packages/kit-web/dist/harness-guide.js
+function harnessTabAddress(ctx, kind, contentId, fromCard) {
+  if (typeof contentId !== "string" || !contentId.startsWith(`sidebar://${kind}`))
+    return contentId;
+  const sessionId = ctx.sidebarRight?.mounted?.getSnapshot?.();
+  return fromCard(typeof sessionId === "string" && sessionId ? sessionId : void 0);
+}
+
 // packages/kit-studio/dist/shared.js
 function routes(slug) {
   const packageName = "dsh-" + slug;
@@ -160,11 +168,12 @@ function claim(packageName, version) {
 // packages/kit-web/dist/harness-dock.js
 var DOCK_ID = "yunfan-harness-dock";
 var DOCK_FOLD_MS = 2e4;
+var HINT_PRIORITY = { welcome: 0, reminder: 1, context: 2 };
 var zh = () => /^zh/i.test(document.documentElement.lang || navigator.language || "");
 function manage(dock) {
   const style = document.createElement("style");
   style.textContent = `
-    #${DOCK_ID} { position: fixed; right: 18px; bottom: 18px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end;
+    #${DOCK_ID} { position: fixed; right: 18px; bottom: 18px; z-index: 890; display: flex; flex-direction: column; align-items: flex-end;
       gap: 8px; max-width: min(480px, calc(100vw - 36px)); max-height: calc(100vh - 36px); pointer-events: none; }
     #${DOCK_ID}[data-open="1"] { overflow-y: auto; }
     #${DOCK_ID} > * { pointer-events: auto; flex: none; }
@@ -214,10 +223,13 @@ function manage(dock) {
     }
     if (count < 0 && list.length)
       arm();
+    else if (count > 0 && list.length < count && !open)
+      folded = true;
     count = list.length;
     if (!list.length)
       open = false;
-    const newest = list[list.length - 1];
+    const rank = (one) => Number(one.dataset.yfPriority ?? HINT_PRIORITY.reminder);
+    const newest = list.reduce((best, one) => best && rank(best) > rank(one) ? best : one, void 0);
     for (const one of list) {
       const waiting = !open && (folded || one !== newest);
       if (waiting)
@@ -241,6 +253,18 @@ function manage(dock) {
   }
   function clearComposer() {
     dock.style.bottom = "";
+    dock.style.right = "";
+    const box = dock.getBoundingClientRect();
+    if (box.width > 0) {
+      const panels = [...document.querySelectorAll('iframe[title="NoteHandoff"], iframe[title="Inkmap"], iframe[title="PaperLucid"], iframe[title="DocPeek"]')].filter((frame) => window.getComputedStyle(frame).visibility !== "hidden").map((frame) => frame.getBoundingClientRect()).filter((rect) => rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < window.innerWidth && rect.bottom > box.top && rect.top < box.bottom);
+      if (panels.some((rect) => rect.left < box.right && rect.right > box.left)) {
+        const left = Math.min(...panels.map((rect) => rect.left));
+        if (left >= box.width + 36)
+          dock.style.right = `${Math.ceil(window.innerWidth - left + 18)}px`;
+        else
+          dock.style.bottom = "96px";
+      }
+    }
     const editable = [...document.querySelectorAll('[contenteditable="true"], textarea')].find((el) => el.offsetWidth > 0 && !dock.contains(el));
     let composer = editable;
     for (let i = 0; composer && i < 6 && !(composer.offsetHeight >= 60 && composer.querySelector("button")); i++)
@@ -250,7 +274,7 @@ function manage(dock) {
     const c = composer.getBoundingClientRect();
     const d = dock.getBoundingClientRect();
     if (d.width > 0 && d.left < c.right && d.right > c.left && d.top < c.bottom && d.bottom > c.top) {
-      dock.style.bottom = `${Math.max(18, Math.round(window.innerHeight - c.top + 8))}px`;
+      dock.style.bottom = `${Math.max(parseInt(dock.style.bottom) || 18, Math.round(window.innerHeight - c.top + 8))}px`;
     }
   }
   toggle.addEventListener("click", () => {
@@ -277,7 +301,7 @@ function manage(dock) {
     if (records.some((record) => [...record.addedNodes, ...record.removedNodes].some((node) => node !== chip)))
       render();
   }).observe(dock, { childList: true });
-  new MutationObserver(() => render()).observe(dock, { attributes: true, subtree: true, attributeFilter: ["data-yf-hint"] });
+  new MutationObserver(() => render()).observe(dock, { attributes: true, subtree: true, attributeFilter: ["data-yf-hint", "data-yf-priority"] });
   let look = 0;
   const lookSoon = () => {
     if (look || !dock.childElementCount)
@@ -304,6 +328,10 @@ function dockHarnessHint(entry, options = {}) {
     manage(dock);
   }
   entry.dataset.yfHint = options.kind ?? "hint";
+  if (options.priority !== void 0)
+    entry.dataset.yfPriority = String(options.priority);
+  if (options.priority !== HINT_PRIORITY.welcome)
+    delete entry.dataset.yfWelcome;
   if (options.close)
     options.close.dataset.yfHintClose = "1";
   dock.append(entry);
@@ -313,11 +341,13 @@ function dockHarnessHint(entry, options = {}) {
 
 // packages/kit-studio/dist/client.js
 var inject = ["slots", "sidebarRight", "sidebarRightTabs"];
-function applyClient(ctx, slug, title, topic, packageId) {
+function applyClient(ctx, slug, title, topic, packageId, makeGuide) {
   const { actionSlot, bodySlot, demoAddress, fileAddress, kind, packageName: defaultName, PANEL_URL, route, selectedDemo, selectedSession } = routes(slug);
   const packageName = packageId ?? defaultName;
   const zh2 = () => {
     const docLang = typeof document !== "undefined" ? document.documentElement?.lang || "" : "";
+    if (/^(zh|en)(?:[-_.]|$)/i.test(docLang))
+      return /^zh/i.test(docLang);
     const navLang = typeof navigator !== "undefined" ? navigator.language || "" : "";
     const navLangs = typeof navigator !== "undefined" && Array.isArray(navigator.languages) ? navigator.languages : [];
     if (/^zh(?:[-_.]|$)/i.test(docLang || navLang) || navLangs.some((l) => /^zh(?:[-_.]|$)/i.test(l || "")))
@@ -388,7 +418,7 @@ function applyClient(ctx, slug, title, topic, packageId) {
       return existing.opened;
     if (tab.signal.aborted)
       return Promise.reject(new Error("Closed " + title + " tab"));
-    const opened = request("POST", { address: tab.contentId }).then(async (response) => {
+    const opened = request("POST", { address: harnessTabAddress(ctx, kind, tab.contentId, demoAddress) }).then(async (response) => {
       if (!response.ok)
         throw new Error("" + title + " panel is unavailable");
       const data = await response.json();
@@ -489,7 +519,7 @@ function applyClient(ctx, slug, title, topic, packageId) {
     }
     return (0, import_react.createElement)("iframe", {
       ref: frame,
-      src: desktop() ? `${view.url}&external=host` : view.url,
+      src: view.url + (view.url.includes("?") ? "&" : "?") + "lang=" + (zh2() ? "zh" : "en") + (desktop() ? "&external=host" : ""),
       title: "" + title,
       referrerPolicy: "no-referrer",
       sandbox: "allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox",
@@ -499,7 +529,8 @@ function applyClient(ctx, slug, title, topic, packageId) {
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id: packageName,
     kind,
-    canOpen: (address) => Boolean(selectedSession(address) || selectedDemo(address)),
+    guide: makeGuide?.(zh2),
+    canOpen: (address) => Boolean(selectedSession(address) || selectedDemo(address) || address === `sidebar://${kind}`),
     title: () => "" + title,
     keepMounted: true
   }), "" + title + " sidebar tab");

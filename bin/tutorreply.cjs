@@ -40828,8 +40828,8 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
 });
 
 // scripts/stem/cli.mjs
-var import_node_fs2 = require("node:fs");
-var import_node_path5 = require("node:path");
+var import_node_fs3 = require("node:fs");
+var import_node_path6 = require("node:path");
 
 // node_modules/fflate/esm/index.mjs
 var import_module = require("module");
@@ -42160,7 +42160,7 @@ var delimiter_discover = function(records, options) {
     records = ((data) => {
       const records2 = [];
       const parser = transform({ delimiter: [] });
-      const push = (record) => records2.push(record);
+      const push = (record2) => records2.push(record2);
       const close = () => {
       };
       const error = parser.parse(data, true, push, close);
@@ -42169,9 +42169,9 @@ var delimiter_discover = function(records, options) {
     })(records);
   }
   const info3 = Array(127).fill().map(() => ({ lines: [] }));
-  records.map(([record], line) => {
-    for (let i4 = 0, l2 = record.length; i4 < l2; i4++) {
-      const code = record.charCodeAt(i4);
+  records.map(([record2], line) => {
+    for (let i4 = 0, l2 = record2.length; i4 < l2; i4++) {
+      const code = record2.charCodeAt(i4);
       if (info3[code].lines[line] === void 0) info3[code].lines[line] = 0;
       info3[code].lines[line]++;
     }
@@ -42199,8 +42199,8 @@ var std = function(array) {
 };
 
 // node_modules/csv-parse/lib/api/index.js
-var isRecordEmpty = function(record) {
-  return record.every(
+var isRecordEmpty = function(record2) {
+  return record2.every(
     (field) => field == null || field.toString && field.toString().trim() === ""
   );
 };
@@ -42612,17 +42612,17 @@ var transform = function(original_options = {}) {
         raw,
         skip_records_with_empty_values
       } = this.options;
-      const { enabled, record } = this.state;
+      const { enabled, record: record2 } = this.state;
       if (enabled === false) {
         return this.__resetRecord();
       }
-      const recordLength = record.length;
+      const recordLength = record2.length;
       if (columns === true) {
-        if (skip_records_with_empty_values === true && isRecordEmpty(record)) {
+        if (skip_records_with_empty_values === true && isRecordEmpty(record2)) {
           this.__resetRecord();
           return;
         }
-        return this.__firstLineToColumns(record);
+        return this.__firstLineToColumns(record2);
       }
       if (columns === false && this.info.records === 0) {
         this.state.expectedRecordLength = recordLength;
@@ -42638,7 +42638,7 @@ var transform = function(original_options = {}) {
           this.options,
           this.__infoField(),
           {
-            record
+            record: record2
           }
         ) : new CsvError(
           "CSV_RECORD_INCONSISTENT_COLUMNS",
@@ -42651,7 +42651,7 @@ var transform = function(original_options = {}) {
           this.options,
           this.__infoField(),
           {
-            record
+            record: record2
           }
         );
         if (relax_column_count === true || relax_column_count_less === true && recordLength < this.state.expectedRecordLength || relax_column_count_more === true && recordLength > this.state.expectedRecordLength) {
@@ -42662,7 +42662,7 @@ var transform = function(original_options = {}) {
           if (finalErr) return finalErr;
         }
       }
-      if (skip_records_with_empty_values === true && isRecordEmpty(record)) {
+      if (skip_records_with_empty_values === true && isRecordEmpty(record2)) {
         this.__resetRecord();
         return;
       }
@@ -42676,17 +42676,17 @@ var transform = function(original_options = {}) {
         const { objname } = this.options;
         if (columns !== false) {
           const obj = {};
-          for (let i4 = 0, l2 = record.length; i4 < l2; i4++) {
+          for (let i4 = 0, l2 = record2.length; i4 < l2; i4++) {
             if (columns[i4] === void 0 || columns[i4].disabled) continue;
             if (group_columns_by_name === true && Object.hasOwn(obj, columns[i4].name)) {
               if (Array.isArray(obj[columns[i4].name])) {
-                obj[columns[i4].name] = obj[columns[i4].name].concat(record[i4]);
+                obj[columns[i4].name] = obj[columns[i4].name].concat(record2[i4]);
               } else {
-                obj[columns[i4].name] = [obj[columns[i4].name], record[i4]];
+                obj[columns[i4].name] = [obj[columns[i4].name], record2[i4]];
               }
             } else {
               Object.defineProperty(obj, columns[i4].name, {
-                value: record[i4],
+                value: record2[i4],
                 enumerable: true,
                 writable: true,
                 configurable: true
@@ -42718,12 +42718,12 @@ var transform = function(original_options = {}) {
         } else {
           if (raw === true || info4 === true) {
             const extRecord = Object.assign(
-              { record },
+              { record: record2 },
               raw === true ? { raw: this.state.rawBuffer.toString(encoding) } : {},
               info4 === true ? { info: this.__infoRecord() } : {}
             );
             const err3 = this.__push(
-              objname === void 0 ? extRecord : [record[objname], extRecord],
+              objname === void 0 ? extRecord : [record2[objname], extRecord],
               push
             );
             if (err3) {
@@ -42731,7 +42731,7 @@ var transform = function(original_options = {}) {
             }
           } else {
             const err3 = this.__push(
-              objname === void 0 ? record : [record[objname], record],
+              objname === void 0 ? record2 : [record2[objname], record2],
               push
             );
             if (err3) {
@@ -42742,10 +42742,10 @@ var transform = function(original_options = {}) {
       }
       this.__resetRecord();
     },
-    __firstLineToColumns: function(record) {
+    __firstLineToColumns: function(record2) {
       const { firstLineToHeaders } = this.state;
       try {
-        const headers = firstLineToHeaders === void 0 ? record : firstLineToHeaders.call(null, record);
+        const headers = firstLineToHeaders === void 0 ? record2 : firstLineToHeaders.call(null, record2);
         if (!Array.isArray(headers)) {
           return this.__error(
             new CsvError(
@@ -42805,21 +42805,21 @@ var transform = function(original_options = {}) {
       this.state.field.reset();
       this.state.wasQuoting = false;
     },
-    __push: function(record, push) {
+    __push: function(record2, push) {
       const { on_record } = this.options;
       if (on_record !== void 0) {
         const info4 = this.__infoRecord();
         try {
-          record = on_record.call(null, record, info4);
+          record2 = on_record.call(null, record2, info4);
         } catch (err3) {
           return err3;
         }
-        if (record === void 0 || record === null) {
+        if (record2 === void 0 || record2 === null) {
           return;
         }
       }
       this.info.bytes_records += this.info.bytes;
-      push(record);
+      push(record2);
     },
     // Return a tuple with the error and the casted value
     __cast: function(field) {
@@ -43015,10 +43015,10 @@ var parse = function(data, opts = {}) {
   }
   const records = opts && opts.objname ? /* @__PURE__ */ Object.create(null) : [];
   const parser = transform(opts);
-  const push = (record) => {
-    if (parser.options.objname === void 0) records.push(record);
+  const push = (record2) => {
+    if (parser.options.objname === void 0) records.push(record2);
     else {
-      records[record[0]] = record[1];
+      records[record2[0]] = record2[1];
     }
   };
   const close = () => {
@@ -46647,15 +46647,15 @@ async function getDocumentProxy(source, options = {}) {
   let nodeDefaults = {};
   if (isNode) try {
     const nodeProcess = globalThis.process;
-    const { dirname: dirname3, join: join4 } = nodeProcess.getBuiltinModule("node:path");
+    const { dirname: dirname3, join: join5 } = nodeProcess.getBuiltinModule("node:path");
     const { fileURLToPath } = nodeProcess.getBuiltinModule("node:url");
     const pdfjsDir = dirname3(fileURLToPath(import_meta2.resolve("pdfjs-dist/package.json")));
     nodeDefaults = {
       useSystemFonts: false,
-      standardFontDataUrl: `${join4(pdfjsDir, "standard_fonts")}/`,
-      cMapUrl: `${join4(pdfjsDir, "cmaps")}/`,
+      standardFontDataUrl: `${join5(pdfjsDir, "standard_fonts")}/`,
+      cMapUrl: `${join5(pdfjsDir, "cmaps")}/`,
       cMapPacked: true,
-      wasmUrl: `${join4(pdfjsDir, "wasm")}/`
+      wasmUrl: `${join5(pdfjsDir, "wasm")}/`
     };
   } catch {
   }
@@ -46928,7 +46928,8 @@ function createServiceContext(kit, storage, getOrigin, options) {
           --ctx.ownWrites;
         }
       },
-      ...storage.stamp && { stamp: () => storage.stamp() }
+      ...storage.stamp && { stamp: () => storage.stamp() },
+      ...storage.temporary && { temporary: () => storage.temporary() }
     },
     getOrigin,
     loginOnly: options.loginOnly,
@@ -46939,6 +46940,8 @@ function createServiceContext(kit, storage, getOrigin, options) {
     appleIap: options.appleIap,
     listeners: /* @__PURE__ */ new Set(),
     current: { pro: false },
+    ownsAll: false,
+    pieces: [],
     appleTx: void 0,
     hydrated: void 0,
     trial: void 0,
@@ -47086,6 +47089,61 @@ function clientLocale(kit, _uiLocaleHint) {
 var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
 var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
 
+// packages/kit-core/dist/recommendation.js
+var record = (x4) => x4 !== null && typeof x4 === "object" && !Array.isArray(x4);
+var integer = (x4, lo2, hi2) => typeof x4 === "number" && Number.isInteger(x4) && x4 >= lo2 && x4 <= hi2;
+var app = (x4) => typeof x4 === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(x4);
+function parseTrace(raw) {
+  if (!record(raw) || !app(raw.source) || !integer(raw.revision, 1, 2147483647) || !integer(raw.pool, 1, 20) || typeof raw.probability !== "number" || !(raw.probability > 0 && raw.probability <= 1))
+    return;
+  const arm = raw.arm;
+  if (arm !== "control" && arm !== "holdout" && arm !== "ranked" && arm !== "explore")
+    return;
+  return { source: raw.source, revision: raw.revision, pool: raw.pool, probability: raw.probability, arm };
+}
+function parseRanking(raw, sanitize2) {
+  if (!record(raw) || !integer(raw.revision, 1, 2147483647) || !Array.isArray(raw.items) || raw.items.length > 10 || !integer(raw.control, 0, 100) || !integer(raw.holdout, 0, 100 - raw.control) || !integer(raw.explore, 0, 30) || typeof raw.experiment !== "string" || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(raw.experiment))
+    return;
+  const mode = raw.mode;
+  if (mode !== "hybrid" && mode !== "smart" && mode !== "manual" && mode !== "fixed")
+    return;
+  const items = [];
+  const targets = /* @__PURE__ */ new Set();
+  for (const row2 of raw.items) {
+    if (!record(row2))
+      continue;
+    const [item] = sanitize2([row2]);
+    if (!item || !item.id.startsWith("rr-") || !integer(item.priority, 1, 100) || !item.placements?.length || targets.has(item.app))
+      continue;
+    targets.add(item.app);
+    const related = Array.isArray(row2.related) ? row2.related.filter(app).slice(0, 100) : [];
+    const bonus = {};
+    if (record(row2.bonus))
+      for (const [k2, v2] of Object.entries(row2.bonus)) {
+        if (/^[a-z][a-z0-9_]{0,31}$/.test(k2) && integer(v2, -30, 30))
+          bonus[k2] = v2;
+      }
+    items.push({ ...item, related, bonus });
+  }
+  if (items.length)
+    return {
+      mode,
+      revision: raw.revision,
+      experiment: raw.experiment,
+      control: raw.control,
+      holdout: raw.holdout,
+      explore: raw.explore,
+      items
+    };
+}
+function rankedScore(item, mode, slot, recent, now, shows) {
+  const weight = item.priority ?? 0;
+  if (mode === "fixed" || mode === "manual")
+    return weight;
+  const peers = item.related.filter((key) => recent[key] > 0 && recent[key] <= now && now - recent[key] < 30 * 864e5).length;
+  return weight * (mode === "smart" ? 0.35 : 1) + Math.min(24, peers * 8) + (item.bonus[slot] ?? 0) - Math.min(30, shows * 12);
+}
+
 // packages/kit-core/dist/promo.js
 var PROMO_FLOORS = {
   popupIntervalDays: 1,
@@ -47121,49 +47179,51 @@ function readPromoState(raw) {
   const state = emptyPromoState();
   if (!raw || typeof raw !== "object")
     return state;
-  const record = raw;
-  if (record.disabled === true)
+  const record2 = raw;
+  if (record2.disabled === true)
     state.disabled = true;
-  if (finite(record.firstSeen) && record.firstSeen > 0)
-    state.firstSeen = record.firstSeen;
-  if (record.apps && typeof record.apps === "object") {
-    for (const [app, on2] of Object.entries(record.apps)) {
-      if (APP.test(app) && on2 === true)
-        (state.apps ??= {})[app] = true;
+  if (finite(record2.firstSeen) && record2.firstSeen > 0)
+    state.firstSeen = record2.firstSeen;
+  if (record2.apps && typeof record2.apps === "object") {
+    for (const [app2, on2] of Object.entries(record2.apps)) {
+      if (APP.test(app2) && on2 === true)
+        (state.apps ??= {})[app2] = true;
     }
   }
-  if (record.used && typeof record.used === "object") {
-    for (const [app, at2] of Object.entries(record.used)) {
-      if (APP.test(app) && finite(at2) && at2 > 0)
-        (state.used ??= {})[app] = at2;
+  if (record2.used && typeof record2.used === "object") {
+    for (const [app2, at2] of Object.entries(record2.used)) {
+      if (APP.test(app2) && finite(at2) && at2 > 0)
+        (state.used ??= {})[app2] = at2;
     }
   }
-  if (record.referrals && typeof record.referrals === "object") {
-    for (const [app, value] of Object.entries(record.referrals)) {
+  if (record2.referrals && typeof record2.referrals === "object") {
+    for (const [app2, value] of Object.entries(record2.referrals)) {
       const r2 = value;
-      if (!APP.test(app) || !r2 || typeof r2 !== "object" || typeof r2.campaign !== "string" || !ID.test(r2.campaign) || !finite(r2.at))
+      if (!APP.test(app2) || !r2 || typeof r2 !== "object" || typeof r2.campaign !== "string" || !ID.test(r2.campaign) || !finite(r2.at))
         continue;
-      (state.referrals ??= {})[app] = {
+      (state.referrals ??= {})[app2] = {
         campaign: r2.campaign,
         at: r2.at,
+        ...parseTrace(r2.decision) && { decision: parseTrace(r2.decision) },
+        ...typeof r2.placement === "string" && PLACEMENT.test(r2.placement) && { placement: r2.placement },
         ...finite(r2.version) && { version: r2.version },
         ...typeof r2.variant === "string" && TOKEN.test(r2.variant) && { variant: r2.variant },
         ...typeof r2.from === "string" && APP.test(r2.from) && { from: r2.from }
       };
     }
   }
-  if (Array.isArray(record.recent)) {
-    const recent = record.recent.filter(finite).slice(-RECENT_KEEP);
+  if (Array.isArray(record2.recent)) {
+    const recent = record2.recent.filter(finite).slice(-RECENT_KEEP);
     if (recent.length)
       state.recent = recent;
   }
-  const last = record.lastShown;
+  const last = record2.lastShown;
   for (const form of ["popup", "inline"]) {
     const at2 = last?.[form];
     if (finite(at2))
       state.lastShown[form] = at2;
   }
-  const items = record.items;
+  const items = record2.items;
   if (items && typeof items === "object") {
     for (const [id, value] of Object.entries(items)) {
       if (!ID.test(id) || !value || typeof value !== "object")
@@ -47377,10 +47437,12 @@ function parsePromoManifest(raw) {
     return void 0;
   const ttl = finite(m2.ttlSeconds) ? Math.min(MAX_TTL, Math.max(MIN_TTL, Math.floor(m2.ttlSeconds))) : 3600;
   const enabled = m2.enabled !== false;
+  const ranking = enabled && parseRanking(m2.ranking, sanitizePromoItems);
   return {
     revision: typeof m2.revision === "string" && m2.revision.length <= 64 ? m2.revision : "",
     ttlSeconds: ttl,
     enabled,
+    ...ranking && { ranking },
     rules: mergePromoRules(m2.policy),
     items: enabled ? sanitizePromoItems(m2.campaigns) : []
   };
@@ -47411,15 +47473,16 @@ function assignExperiment(installId, experiment) {
 }
 var PROMO_DONE_PLACEMENT = "task_done";
 var PROMO_VIEW_PLACEMENT = "view_opened";
-var PROMO_TOOLS_PLACEMENT = "tools_menu";
+var PROMO_WELCOME_PLACEMENT = "first_open";
 var PROMO_PAYWALL_PLACEMENT = "paywall";
+var PROMO_TOOLS_PLACEMENT = "tools_menu";
 function promoPlacementNames(placement) {
   if (!placement)
     return [];
-  return placement === PROMO_PAYWALL_PLACEMENT || placement === PROMO_VIEW_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
+  return placement === PROMO_VIEW_PLACEMENT || placement === PROMO_WELCOME_PLACEMENT || placement === PROMO_PAYWALL_PLACEMENT || placement === PROMO_TOOLS_PLACEMENT || placement === PROMO_DONE_PLACEMENT ? [placement] : [placement, PROMO_DONE_PLACEMENT];
 }
 function excludedInstallation(item, pick) {
-  return item.audience?.excludeInstalled?.some((app) => pick.state.used?.[app] !== void 0 || pick.isInstalled(app)) ?? false;
+  return item.audience?.excludeInstalled?.some((app2) => pick.state.used?.[app2] !== void 0 || pick.isInstalled(app2)) ?? false;
 }
 function eligible(item, pick) {
   const { rules, state, now } = pick;
@@ -47429,7 +47492,7 @@ function eligible(item, pick) {
     return false;
   if (item.placements && !promoPlacementNames(pick.placement).some((name) => item.placements.includes(name)))
     return false;
-  if (!item.placements && (pick.explicitPlacement || pick.placement === PROMO_VIEW_PLACEMENT || pick.placement === PROMO_PAYWALL_PLACEMENT))
+  if (!item.placements && (pick.explicitPlacement || pick.placement === PROMO_PAYWALL_PLACEMENT || pick.placement === PROMO_VIEW_PLACEMENT || pick.placement === PROMO_WELCOME_PLACEMENT))
     return false;
   if (item.forms && !item.forms.includes(pick.form))
     return false;
@@ -47437,6 +47500,8 @@ function eligible(item, pick) {
     return false;
   if (item.endsAt && Date.parse(item.endsAt) <= now)
     return false;
+  if (pick.placement === PROMO_WELCOME_PLACEMENT)
+    return !state.items[item.id] && !pick.welcomed?.[item.app];
   if (pick.completed < (item.audience?.minCompleted ?? rules.minCompletedReviews))
     return false;
   const sinceInstall = item.audience?.sinceInstallDays;
@@ -47471,27 +47536,63 @@ function withVariant(item, variant, placement) {
     ...placement && { placement }
   };
 }
-function pickPromoDecision(pick) {
+function paced(pick) {
   const { rules, state, now } = pick;
+  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
+    return true;
+  const week = (state.recent ?? []).filter((at2) => now - Math.min(at2, now) < 7 * DAY_MS).length;
+  if (week >= (rules.maxPerWeekByTier?.[pick.tier] ?? rules.maxPerWeek))
+    return true;
+  const intervalDays = pick.form === "popup" ? rules.popupIntervalDays[pick.tier] : rules.inlineIntervalDays;
+  const last = state.lastShown[pick.form];
+  return last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS;
+}
+var shownToday = ({ state, now }) => (state.recent ?? []).some((at2) => now - Math.min(at2, now) < DAY_MS);
+function pickPromoDecision(pick) {
+  const { rules, state } = pick;
   if (state.disabled)
     return {};
   if (pick.shownThisSession >= rules.maxPerSession)
     return {};
-  if (state.firstSeen !== void 0 && now - Math.min(state.firstSeen, now) < rules.quietDaysAfterInstall * DAY_MS)
+  const welcome = pick.placement === PROMO_WELCOME_PLACEMENT;
+  if (welcome ? shownToday(pick) : paced(pick))
     return {};
-  const week = (state.recent ?? []).filter((at2) => now - Math.min(at2, now) < 7 * DAY_MS).length;
-  if (week >= (rules.maxPerWeekByTier?.[pick.tier] ?? rules.maxPerWeek))
-    return {};
-  const intervalDays = pick.form === "popup" ? rules.popupIntervalDays[pick.tier] : rules.inlineIntervalDays;
-  const last = state.lastShown[pick.form];
-  if (last !== void 0 && now - Math.min(last, now) < intervalDays * DAY_MS)
-    return {};
+  const rank = pick.ranking;
+  const slot = promoPlacementNames(pick.placement).at(-1);
+  let control;
+  if (slot && rank && rank.items.some((i4) => i4.placements?.includes(slot))) {
+    const planned = rank.items.filter((i4) => i4.placements?.includes(slot)).sort((a2, b3) => (b3.priority ?? 0) - (a2.priority ?? 0));
+    const pool = (rank.mode === "fixed" ? planned.slice(0, 1) : planned).filter((i4) => eligible(i4, pick));
+    if (!pool.length)
+      return {};
+    const bucket = pick.installId ? promoHash(pick.installId + ":" + rank.experiment + ":strategy") % 100 : 100;
+    const trace = { source: pick.self, revision: rank.revision, arm: "ranked", probability: 1, pool: pool.length };
+    if (bucket < rank.holdout) {
+      return { held: { ...pool[0], placement: pick.placement, decision: { ...trace, arm: "holdout" } } };
+    }
+    if (bucket < rank.holdout + rank.control) {
+      control = { ...trace, arm: "control" };
+    } else {
+      const score2 = (i4) => rankedScore(i4, rank.mode, slot, pick.recentApps ?? {}, pick.now, state.items[i4.id]?.shows ?? 0);
+      pool.sort((a2, b3) => score2(b3) - score2(a2));
+      const random2 = pick.random ?? Math.random;
+      const epsilon = pool.length > 1 && (rank.mode === "smart" || rank.mode === "hybrid") ? rank.explore / 100 : 0;
+      const exploring = epsilon > 0 && random2() < epsilon;
+      const selected = exploring ? Math.floor(random2() * pool.length) : 0;
+      trace.arm = exploring ? "explore" : "ranked";
+      trace.probability = epsilon / pool.length + (selected === 0 ? 1 - epsilon : 0);
+      return { item: { ...pool[selected], placement: pick.placement, decision: trace } };
+    }
+  }
   const candidates = pick.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick)).sort((a2, b3) => (b3.item.priority ?? 0) - (a2.item.priority ?? 0) || (state.items[a2.item.id]?.shows ?? 0) - (state.items[b3.item.id]?.shows ?? 0) || (Date.parse(a2.item.startsAt ?? "") || 0) - (Date.parse(b3.item.startsAt ?? "") || 0) || a2.index - b3.index);
-  const chosen = candidates[0]?.item;
+  const base = candidates[0]?.item;
+  if (!base && control && rank)
+    return { held: { ...rank.items[0], decision: control, placement: pick.placement } };
+  const chosen = control && base ? { ...base, decision: control } : base;
   if (!chosen)
     return {};
   if (chosen.experiment && pick.installId) {
-    const arm = assignExperiment(pick.installId, chosen.experiment);
+    const arm = assignExperiment(pick.installId, welcome ? { ...chosen.experiment, holdoutPercent: 0 } : chosen.experiment);
     if (arm.held)
       return { held: withVariant(chosen, void 0, pick.placement) };
     return { item: withVariant(chosen, arm.variant, pick.placement) };
@@ -47503,9 +47604,16 @@ function pickPromoTools(pick) {
   if (state.disabled)
     return [];
   const apps = /* @__PURE__ */ new Set();
-  return pick.items.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick.self && !pick.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a2, b3) => Number(b3.app === "zhiyuanv") - Number(a2.app === "zhiyuanv") || (b3.priority ?? 0) - (a2.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
+  const rank = pick.ranking;
+  const tools = rank?.items.filter((i4) => i4.placements?.includes(PROMO_TOOLS_PLACEMENT)) ?? [];
+  let entries = pick.items;
+  if (rank && tools.length) {
+    const list2 = tools.map((i4) => ({ ...i4, priority: rankedScore(i4, rank.mode, PROMO_TOOLS_PLACEMENT, pick.recentApps ?? {}, pick.now, 0) })).sort((a2, b3) => b3.priority - a2.priority);
+    entries = [...pick.items.filter((i4) => i4.app === "zhiyuanv"), ...rank.mode === "fixed" ? list2.slice(0, 1) : list2];
+  }
+  return entries.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick.self && !pick.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a2, b3) => Number(b3.app === "zhiyuanv") - Number(a2.app === "zhiyuanv") || (b3.priority ?? 0) - (a2.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
 }
-function applyPromoEvent(state, id, event, form, now, app) {
+function applyPromoEvent(state, id, event, form, now, app2) {
   const seen = state.items[id] ?? { shows: 0 };
   switch (event) {
     case "shown": {
@@ -47526,7 +47634,7 @@ function applyPromoEvent(state, id, event, form, now, app) {
     case "opted_out":
       return {
         ...state,
-        ...app && APP.test(app) && { apps: { ...state.apps, [app]: true } },
+        ...app2 && APP.test(app2) && { apps: { ...state.apps, [app2]: true } },
         items: { ...state.items, [id]: closed(seen, now) }
       };
     default:
@@ -47536,16 +47644,16 @@ function applyPromoEvent(state, id, event, form, now, app) {
 function closed(seen, now) {
   return { ...seen, dismissed: true, dismissedAt: now, dismissals: (seen.dismissals ?? (seen.dismissed ? 1 : 0)) + 1 };
 }
-function notePromoReferral(state, app, referral) {
-  if (!APP.test(app) || !ID.test(referral.campaign) || state.used?.[app] !== void 0)
+function notePromoReferral(state, app2, referral) {
+  if (!APP.test(app2) || !ID.test(referral.campaign) || state.used?.[app2] !== void 0)
     return state;
-  return { ...state, referrals: { ...state.referrals, [app]: referral } };
+  return { ...state, referrals: { ...state.referrals, [app2]: referral } };
 }
-function notePromoUse(state, app, now) {
-  if (!APP.test(app) || state.used?.[app] !== void 0)
+function notePromoUse(state, app2, now) {
+  if (!APP.test(app2) || state.used?.[app2] !== void 0)
     return { state };
-  const { [app]: referral, ...rest } = state.referrals ?? {};
-  const next = { ...state, used: { ...state.used, [app]: now } };
+  const { [app2]: referral, ...rest } = state.referrals ?? {};
+  const next = { ...state, used: { ...state.used, [app2]: now } };
   if (referral) {
     if (Object.keys(rest).length)
       next.referrals = rest;
@@ -47559,18 +47667,26 @@ function notePromoUse(state, app, now) {
 // packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
+  { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
   { id: "citefolio", name: "CiteFolio", homeDir: ".citefolio" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
+  { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
+  { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "dataproof", name: "DataProof", homeDir: ".dataproof" },
+  { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
+  { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
   { id: "diskradar", name: "DiskRadar", homeDir: ".diskradar" },
+  { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
   { id: "dossierkit", name: "DossierKit", homeDir: ".dossierkit" },
+  { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "figurebridge", name: "FigureBridge", homeDir: ".figurebridge" },
   { id: "formulacheck", name: "FormulaCheck", homeDir: ".formulacheck" },
@@ -47583,11 +47699,20 @@ var GENERATED_PRODUCTS = [
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
   { id: "labreport", name: "LabReport", homeDir: ".labreport" },
+  { id: "lecturetrace", name: "LectureTrace", homeDir: ".lecturetrace" },
+  { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
+  { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
   { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
+  { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "penprint", name: "PenPrint", homeDir: ".penprint" },
+  { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
+  { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
+  { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
   { id: "projectdefense", name: "ProjectDefense", homeDir: ".projectdefense" },
   { id: "promptwake", name: "PromptWake", homeDir: ".promptwake" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
@@ -47601,6 +47726,7 @@ var GENERATED_PRODUCTS = [
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
   { id: "statproof", name: "StatProof", homeDir: ".statproof" },
+  { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
   { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
   { id: "thesissync", name: "ThesisSync", homeDir: ".thesissync" },
   { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
@@ -47635,14 +47761,75 @@ function productStoreReviewUrl(productIdOrSlug, host) {
   return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(`${publisher}.${extName}`)}&ssr=false#review-details`;
 }
 
+// packages/kit-core/dist/pii.js
+var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
+var label = (words, value) => new RegExp(`(?<=(?:${words})${GAP})${value}`, "gi");
+var SEP = "[-\\s./\xB7_]{0,2}";
+var PLACE = "(?:(?!\u8D1F\u8D23|\u4F4D\u4E8E|\u53C2\u4E0E|\u7BA1\u7406|\u7B79\u5907|\u8FD0\u8425|\u5B8C\u6210)[\\u4E00-\\u9FFF]){2,20}";
+var ROOM = "(?:\\s?[\\u4E00-\\u9FFF]{2,8}(?=\\s?[\\dA-Za-z]{1,4}\\s?(?:\u5EA7|\u680B|\u5E62|\u53F7\u697C)))?(?:\\s?[\\dA-Za-z\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341-]{1,6}\\s?(?:\u53F7\u697C|\u697C|\u5C42|\u5355\u5143|\u5E62|\u680B|\u5EA7|\u5BA4|\u53F7)?){0,4}";
+var RULES = [
+  ["\u8EAB\u4EFD\u8BC1", /(?<![0-9A-Za-z])[1-9]\d{5}[ -]?(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[ -]?\d{3}[\dXx](?![0-9A-Za-z])/g],
+  ["\u8EAB\u4EFD\u8BC1", label("\u8EAB\u4EFD\u8BC1\u4EF6?|\u516C\u6C11\u8EAB\u4EFD|\u8BC1\u4EF6|ID ?Card", "[1-9]\\d{14}(?:\\d{2}[\\dXx])?(?![0-9A-Za-z])")],
+  ["\u62A4\u7167", label("\u62A4\u7167|\u901A\u884C\u8BC1|Passport", "[A-Z]{1,2}\\d{7,8}(?![0-9A-Za-z])")],
+  ["\u8EAB\u4EFD\u8BC1", label("\u519B\u5B98\u8BC1|\u58EB\u5175\u8BC1|\u8B66\u5B98\u8BC1", "[\\u4E00-\\u9FFF]{0,3}\u5B57?\u7B2C?\\d{6,10}\u53F7?(?!\\d)")],
+  ["\u8D26\u53F7", label("\u8D26\u53F7|\u5E10\u53F7|\u8D26\u6237|\u5E10\u6237|\u5361\u53F7|\u94F6\u884C\u5361|Account", "\\d(?:[ -]?\\d){9,24}(?!\\d)")],
+  ["\u8D26\u53F7", /(?<![\d.])(?:62|4\d|5[1-5])\d{2}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?(?!\d)/g],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+\s?(?:@|\(at\)|\[at\]) ?(?:\n ?)?[A-Za-z0-9-]+(?: ?(?:[.\u3002]|\(dot\)|\[dot\]) ?[A-Za-z0-9-]+)*(?:[.\u3002]| ?(?:\(dot\)|\[dot\]) ?)[A-Za-z]{2,}/gi],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+ at [A-Za-z0-9-]+(?: dot [A-Za-z0-9-]+)* dot (?:com|net|org|edu|gov|cn|io|me|co|info|hk|tw|uk|de|jp|sg)(?![A-Za-z])/gi],
+  ["\u90AE\u7BB1", label("\u90AE\u7BB1|\u90AE\u4EF6|E-?mail", "[A-Za-z0-9._%+-]+(?: [A-Za-z0-9._%+-]+)* ?@ ?[A-Za-z0-9-]+(?: ?\\. ?[A-Za-z0-9-]+)+")],
+  ["\u624B\u673A", new RegExp(`(?<![\\d.])(?:\\(?\\+?(?:00)?86\\)?${SEP})?1[3-9]\\d(?:${SEP}\\d{4}${SEP}\\d{4}|${SEP}\\d{3}${SEP}\\d{5}|(?:[-\\s./_]\\d{2}){4})(?!\\d|\\.\\d)`, "g")],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z]|[0-9A-Za-z][-_/]|\d,)\(?0\d{2,3}\)?[-\s]?\d{3,4}[-\s]?\d{4}(?:\s*(?:转|分机|ext\.?|-)\s*\d{1,6})?(?!\d)/gi],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z])\([2-9]\d{2}\)[ -]?\d{3}[ -.]\d{4}(?!\d)/g],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z+:.])\+\(?[1-9][\d\s().-]{6,16}\d(?!\d)/g],
+  ["\u5FAE\u4FE1", label("\u5FAE\u4FE1|WeChat|VX", "(?=[A-Za-z0-9_-]*[0-9_])[A-Za-z][A-Za-z0-9_-]{5,19}(?![A-Za-z0-9_-])")],
+  ["\u5FAE\u4FE1", /(?<=(?:微\s?信\s?号?|WeChat|VX|(?<![A-Za-z])wx)\s*[:(]\s*)[A-Za-z0-9_-]{5,20}(?![A-Za-z0-9_-])/gi],
+  ["QQ", label("(?<![A-Za-z])QQ", "[1-9]\\d{4,11}(?!\\d)")],
+  ["\u4F4F\u5740", /(?<=(?:家庭住址|现住址|现居住地|居住地址|通讯地址|联系地址|收件地址|住址|(?<![\u4E00-\u9FFF])地址|(?<![A-Za-z] ?)Address)\s*:\s*)(?!https?:|www\.|[^|;\n]*@)[^|;\n]{4,60}?(?=\s*(?:[|;\n]|\s{2,}|$|(?:电话|手机|邮箱|邮编|E-?mail|Phone|Tel)))/gi],
+  ["\u4F4F\u5740", new RegExp(`${PLACE}(?:\u8DEF|\u8857|\u9053|\u5DF7|\u5F04|\u80E1\u540C|\u5C0F\u533A|\u82D1|\u82B1\u56ED|\u6751|\u5BB6\u56ED|\u516C\u5BD3|\u65B0\u6751)\\s?\\d{1,5}\\s?(?:\u53F7\u697C|\u53F7|\u5F04|\u5E62|\u680B)(?!\u95E8?\u5E97|\u4ED3|\u7EBF|\u673A|\u697C\u5C42|\u9879\u76EE)${ROOM}`, "g")],
+  ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
+  ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
+];
+
+// packages/kit-core/dist/ai-label.js
+var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
+var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
+var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
+var SELF = `(?:[\u672C\u8BE5\u6B64]${THING}|(?:\u4EE5\u4E0A|\u4EE5\u4E0B|\u4E0A\u8FF0|\u4E0B\u8FF0|\u6587\u4E2D|\u90E8\u5206|\u5168\u90E8)${THING}|(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u914D\u56FE|\u63D2\u56FE|\u5C01\u9762|\u6587\u6848))`;
+var NOT_NOUN = "(?!\u7684)";
+var LABELS = [
+  // 本文由 AI 辅助生成、部分内容由 DeepSeek 润色、该图片由人工智能合成
+  `${SELF}(?:\u4E2D|\u91CC)?(?:\u5747|\u90FD|\u5168\u90E8|\u90E8\u5206|\u4E3B\u8981|\u7CFB|\u662F|\u4E3A)*(?:\u7531|\u7ECF)[^\u3002\uFF01\uFF1F\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,10}?${MAKE}${NOT_NOUN}`,
+  // 本论文使用 ChatGPT 进行了语言润色、本文借助豆包翻译
+  `\u672C(?:\u6587|\u8BBA\u6587|\u62A5\u544A|\u7A3F)(?:\u5728[^\u3002\uFF01\uFF1F\\n]{0,12})?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528|\u901A\u8FC7)\u4E86?[^\u3002\uFF01\uFF1F\\n]{0,8}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,14}?(?:\u8F85\u52A9|\u534F\u52A9|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9|\u64B0\u5199|\u5199\u4F5C)${NOT_NOUN}`,
+  // 作者在写作过程中使用了 DeepSeek；声明：撰写时借助了生成式人工智能
+  `(?:\u4F5C\u8005|\u672C\u4EBA|\u7B14\u8005|\u6211\u4EEC|\u6211|\u672C\u6587|\u672C\u8BBA\u6587|\u58F0\u660E[\uFF1A:\uFF0C,]?)[^\u3002\uFF01\uFF1F\\n]{0,16}?(?:\u5199\u4F5C|\u64B0\u5199|\u884C\u6587|\u6210\u6587|\u5199\u7A3F|\u8BBA\u6587\u51C6\u5907)[^\u3002\uFF01\uFF1F\\n]{0,10}?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528)[^\u3002\uFF01\uFF1F\\n]{0,16}?${TOOL}`,
+  // 句首或整句：由豆包 AI 生成
+  `(?<=^|[\u3002\uFF01\uFF1F\uFF1B;\\n\uFF08(\u3010\\[])\\s*[\u7531\u7ECF][^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,6}?${TOOL}[^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,8}?${MAKE}(?=\\s*(?:$|[\u3002\uFF01\uFF1F\uFF1B;\uFF0C,\\n\uFF09)\u3011\\]]))`,
+  // 括号里：（AI生成）【内容由 AI 生成】
+  `[\uFF08(\u3010\\[]\\s*(?:[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,8}[\u7531\u7ECF])?\\s*${TOOL}\\s*(?:\u5DE5\u5177|\u6A21\u578B)?(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u5199\u4F5C|\u6DA6\u8272|\u7FFB\u8BD1)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u4F5C\u54C1)?[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,10}[\uFF09)\u3011\\]]`,
+  // 整段只有标识：AI生成；人工智能生成合成内容，仅供参考
+  `^[\\s*_>#]*${TOOL}\\s*(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u4F5C\u54C1)?(?:[\uFF0C,\u3001\\s]*(?:\u4EC5\u4F9B\u53C2\u8003|\u8BF7\u6CE8\u610F\u7504\u522B|\u8BF7\u4ED4\u7EC6\u7504\u522B|\u6CE8\u610F\u7504\u522B|\u8BF7\u8C28\u614E\u53C2\u8003))?[\\s*_\u3002.\uFF01!]*$`,
+  // 一段写完的声明：人工智能使用声明：……
+  `^[\\s*_>#\u3010\\[]*[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,10}?(?:\u4F7F\u7528\u58F0\u660E|\u4F7F\u7528\u8BF4\u660E|\u4F7F\u7528\u60C5\u51B5\u8BF4\u660E|\u4F7F\u7528\u62AB\u9732|\u8F85\u52A9\u58F0\u660E|\u7684\u58F0\u660E|\u6807\u8BC6)[\u3011\\]*_\\s]*[\uFF1A:]`
+].map((source) => new RegExp(source, "giu"));
+var NAMES_AI = new RegExp(TOOL, "iu");
+
+// packages/kit-core/dist/paper.js
+var CAPTION = new RegExp("^\\s*(?:\u7EED?[\u56FE\u8868]|\u9644[\u56FE\u8868]|Fig(?:ure|\\.)?|Table|Tab\\.?)\\s*[A-Za-z]?\\d+(?:\\s*[-\u2014\u2013.\uFF0E]\\s*\\d+)*(?=[\\s\\u3000:\uFF1A.\u3001\uFF08(]|\\p{Script=Han}|$)", "iu");
+var CITATIONS = new RegExp(`${/\[\d[\d\s,，、–—~-]*\]|［\d[\d\s,，、–—~-]*］|〔\d[\d\s,，、–—~-]*〕/.source}`, "gu");
+
 // packages/kit-core/dist/index.js
 var YUNFAN_BILLING_ORIGIN = "https://zhiyuanv.com";
+function isLoopbackOrigin(origin) {
+  return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin);
+}
 function billingFlowUrl(raw, origin, mode, legacy = false) {
   if (typeof raw !== "string")
     throw new Error("Invalid Yunfan account link.");
   const url = new URL(raw);
   const base = mode === "restore" && !legacy ? "login" : "checkout";
-  if (url.protocol !== "https:" || url.origin !== origin || url.username || url.password || url.search || url.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url.pathname)) {
+  const local = isLoopbackOrigin(origin);
+  if (url.protocol !== "https:" || !local && url.origin !== origin || url.username || url.password || url.search || url.hash || !new RegExp(`^/billing/${base}/[0-9a-f]{32}$`).test(url.pathname)) {
     throw new Error("Invalid Yunfan account link.");
   }
   return url.href;
@@ -47650,6 +47837,15 @@ function billingFlowUrl(raw, origin, mode, legacy = false) {
 var DAY_MS = 24 * 60 * 60 * 1e3;
 function trialMs(config2) {
   return config2.trialDays * DAY_MS;
+}
+function trialDeadline(config2, start) {
+  if (config2.trialPeriod !== "month")
+    return start + trialMs(config2);
+  const end = new Date(start);
+  const day = end.getDate();
+  end.setMonth(end.getMonth() + 2, 0);
+  end.setDate(Math.min(day, end.getDate()));
+  return end.getTime();
 }
 function hasAccess(state, now = Date.now()) {
   return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
@@ -47671,8 +47867,16 @@ function sanitize(raw, now) {
   const active = (Array.isArray(value.active) ? value.active : []).filter((item) => typeof item?.key === "string" && typeof item.at === "number" && item.at <= now + 6e4 && now - item.at < FREE_USE_ACTIVE_MS);
   return { used: Math.max(used, active.length), active };
 }
-function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now }) {
+function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now = Date.now, onUse, onDenied }) {
   const listeners = /* @__PURE__ */ new Set();
+  let deniedAt = -Infinity;
+  const denied = () => {
+    if (now() - deniedAt >= 6e4) {
+      deniedAt = now();
+      onDenied?.();
+    }
+    return false;
+  };
   let memory;
   let queue = Promise.resolve();
   const total = () => {
@@ -47732,7 +47936,7 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
     allow: (key) => serial(async () => {
       const all2 = total();
       if (all2 <= 0)
-        return false;
+        return denied();
       const data = await read2();
       const at2 = now();
       const current = key === void 0 ? data.active.reduce((a2, b3) => a2 && a2.at > b3.at ? a2 : b3, void 0) : data.active.find((item) => item.key === key);
@@ -47742,12 +47946,13 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
         return true;
       }
       if (data.used >= all2)
-        return false;
+        return denied();
       if (key === void 0)
         return true;
       data.used += 1;
       data.active.push({ key, at: at2 });
       await write(data);
+      onUse?.();
       for (const listener of [...listeners])
         listener();
       return true;
@@ -47760,12 +47965,17 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
 }
 
 // packages/kit-node/dist/license/api.js
+var import_node_http = require("node:http");
+var import_node_https = require("node:https");
+var import_node_fs = require("node:fs");
+var import_node_os2 = require("node:os");
+var import_node_path3 = require("node:path");
 var api = (path) => path;
 function billingOrigin(kit, raw) {
   if (!raw)
     throw new Error(`${kit.config.appName} checkout is not configured.`);
   const url = new URL(raw);
-  if (url.protocol !== "https:" || url.origin !== raw.replace(/\/$/, "")) {
+  if (url.protocol !== "https:" && !isLoopbackOrigin(url.origin) || url.origin !== raw.replace(/\/$/, "")) {
     throw new Error(`${kit.config.appName} checkout requires an HTTPS origin.`);
   }
   return url.origin;
@@ -47789,12 +47999,16 @@ function mergeCookies(existing, response) {
   }
   return map.size ? [...map.entries()].map(([k2, v2]) => `${k2}=${v2}`).join("; ") : void 0;
 }
+var internalComputer = () => (0, import_node_fs.existsSync)((0, import_node_path3.join)(process.env.YUNFAN_HOME || (0, import_node_path3.join)((0, import_node_os2.homedir)(), ".yunfan"), "internal"));
 function editionHeaders(kit, loc) {
   const language = loc === "en" ? kit.config.language?.() : void 0;
-  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language } };
+  return { [kit.config.localeHeader]: loc, ...language && /^[A-Za-z-]{2,10}$/.test(language) && { "x-yunfan-language": language }, ...internalComputer() && { "x-yunfan-internal": "1" } };
 }
-async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint) {
-  const loc = clientLocale(kit, localeHint);
+function resolveEditionLocale(kit, localeHint, paymentLocale) {
+  return paymentLocale === "zh" || paymentLocale === "en" ? paymentLocale : clientLocale(kit, localeHint);
+}
+async function createCheckoutFlow(kit, origin, existingToken, existingCookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
   const response = await fetch(origin + api("/billing/v1/connections"), {
     method: "POST",
     headers: {
@@ -47831,14 +48045,16 @@ function accountLinkRequest(kit, origin, path, body, loc, existingToken) {
     signal: AbortSignal.timeout(8e3)
   });
 }
-function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, localeHint) {
-  const loc = clientLocale(kit, localeHint);
-  return fetch(checkoutUrl + "/" + action, {
+function checkoutPost(kit, checkoutUrl, action, origin, body, token, cookie, localeHint, paymentLocale) {
+  const loc = resolveEditionLocale(kit, localeHint, paymentLocale);
+  const link2 = new URL(checkoutUrl);
+  const local = isLoopbackOrigin(origin);
+  return fetch((local ? origin + link2.pathname : checkoutUrl) + "/" + action, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       ...editionHeaders(kit, loc),
-      origin,
+      origin: local ? link2.origin : origin,
       ...token && { authorization: "Bearer " + token },
       ...cookie && { cookie }
     },
@@ -47936,6 +48152,24 @@ function fetchProductsRequest(origin) {
     signal: AbortSignal.timeout(2500)
   });
 }
+function telemetryLastRequest(origin, payload, timeoutMs) {
+  return new Promise((resolve2) => {
+    const url = new URL(origin + api("/billing/v1/telemetry"));
+    const body = JSON.stringify(payload);
+    const request = (url.protocol === "https:" ? import_node_https.request : import_node_http.request)(url, { method: "POST", headers: { "content-type": "application/json", "content-length": Buffer.byteLength(body) } }, (response) => {
+      response.resume();
+      response.on("end", done);
+    });
+    const timer = setTimeout(done, timeoutMs);
+    function done() {
+      clearTimeout(timer);
+      request.destroy();
+      resolve2();
+    }
+    request.on("error", done);
+    request.end(body);
+  });
+}
 function telemetryRequest(origin, payload) {
   return fetch(origin + api("/billing/v1/telemetry"), {
     method: "POST",
@@ -47947,14 +48181,14 @@ function telemetryRequest(origin, payload) {
 }
 
 // packages/kit-node/dist/license/telemetry.js
-var import_node_os4 = require("node:os");
+var import_node_os5 = require("node:os");
 
 // packages/kit-node/dist/license/storage.js
 var import_promises2 = require("node:fs/promises");
 var import_node_crypto2 = require("node:crypto");
-var import_node_os2 = require("node:os");
-var import_node_path3 = require("node:path");
-var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path3.join)((0, import_node_os2.homedir)(), kit.config.homeDir);
+var import_node_os3 = require("node:os");
+var import_node_path4 = require("node:path");
+var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path4.join)((0, import_node_os3.homedir)(), kit.config.homeDir);
 async function atomicCreateIfMissing(path, initialContent) {
   return (await createIfMissing(path, initialContent)).value;
 }
@@ -47964,7 +48198,7 @@ async function createIfMissing(path, initialContent) {
   } catch (error) {
     if (error.code !== "ENOENT")
       throw error;
-    await (0, import_promises2.mkdir)((0, import_node_path3.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.mkdir)((0, import_node_path4.dirname)(path), { recursive: true, mode: 448 });
     const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     let created = true;
     try {
@@ -47987,8 +48221,8 @@ async function createIfMissing(path, initialContent) {
     return { value: await (0, import_promises2.readFile)(path, "utf8"), created };
   }
 }
-var reviewUsagePath = (kit) => (0, import_node_path3.join)(home(kit), "review-prompt");
-var feedbackMarkerPath = (kit) => (0, import_node_path3.join)(home(kit), "has-feedback");
+var reviewUsagePath = (kit) => (0, import_node_path4.join)(home(kit), "review-prompt");
+var feedbackMarkerPath = (kit) => (0, import_node_path4.join)(home(kit), "has-feedback");
 async function hasFeedbackMarker(kit) {
   try {
     await (0, import_promises2.stat)(feedbackMarkerPath(kit));
@@ -48000,7 +48234,7 @@ async function hasFeedbackMarker(kit) {
 async function markFeedbackSubmitted(kit) {
   try {
     const path = feedbackMarkerPath(kit);
-    await (0, import_promises2.mkdir)((0, import_node_path3.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises2.mkdir)((0, import_node_path4.dirname)(path), { recursive: true, mode: 448 });
     await (0, import_promises2.writeFile)(path, "1", { mode: 384 });
   } catch {
   }
@@ -48016,44 +48250,129 @@ async function readReviewUsage(kit) {
 }
 async function writeReviewUsage(kit, usage) {
   const path = reviewUsagePath(kit);
-  await (0, import_promises2.mkdir)((0, import_node_path3.dirname)(path), { recursive: true, mode: 448 });
+  await (0, import_promises2.mkdir)((0, import_node_path4.dirname)(path), { recursive: true, mode: 448 });
   const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
   await (0, import_promises2.writeFile)(temporary, JSON.stringify(usage), { mode: 384 });
   await (0, import_promises2.rename)(temporary, path);
 }
 async function localInstallId(kit) {
-  const path = (0, import_node_path3.join)(home(kit), "install-id");
+  const path = (0, import_node_path4.join)(home(kit), "install-id");
   const generated = "inst_" + (0, import_node_crypto2.randomUUID)().replace(/-/g, "").slice(0, 24);
   const value = (await atomicCreateIfMissing(path, generated)).trim();
   return /^[A-Za-z0-9_:-]{8,64}$/.test(value) ? value : void 0;
 }
-function fileSessionStorage(kit, path = (0, import_node_path3.join)(home(kit), "billing-session")) {
+var shortHash = (text2) => (0, import_node_crypto2.createHash)("sha256").update(text2).digest("hex").slice(0, 12);
+function sessionFallbackDir(kit, path) {
+  let user = "user";
+  try {
+    user = String(process.getuid?.() ?? (0, import_node_os3.userInfo)().username).replace(/[^\w.-]/g, "_") || user;
+  } catch {
+  }
+  return (0, import_node_path4.join)((0, import_node_os3.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-session-${user}-${shortHash(path)}`);
+}
+async function isPrivate(target, kind) {
+  const found = await (0, import_promises2.lstat)(target).catch(() => void 0);
+  if (!found || !(kind === "directory" ? found.isDirectory() : found.isFile()))
+    return false;
+  return !process.getuid || found.uid === process.getuid() && (found.mode & 63) === 0;
+}
+async function replaceFile(path, content) {
+  const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
+  try {
+    await (0, import_promises2.writeFile)(temporary, content, { mode: 384, flag: "wx" });
+    await (0, import_promises2.rename)(temporary, path).catch(async (error) => {
+      if (process.platform !== "win32")
+        throw error;
+      await new Promise((resolve2) => setTimeout(resolve2, 50));
+      await (0, import_promises2.rename)(temporary, path);
+    });
+  } finally {
+    await (0, import_promises2.rm)(temporary, { force: true }).catch(() => {
+    });
+  }
+}
+var tokenOf = (text2) => {
+  try {
+    return JSON.parse(text2 || "{}").token;
+  } catch {
+    return void 0;
+  }
+};
+function fileSessionStorage(kit, path = (0, import_node_path4.join)(home(kit), "billing-session")) {
+  const fallbackDir = sessionFallbackDir(kit, path);
+  const fallback = (0, import_node_path4.join)(fallbackDir, "billing-session");
+  const readText = (file) => (0, import_promises2.readFile)(file, "utf8").then((s2) => s2.trim(), () => void 0);
+  let temporary = false;
+  async function latest() {
+    const memory = kit.sessionMemory.get(path);
+    const main3 = await (0, import_promises2.stat)(path).catch(() => void 0);
+    const spare = await isPrivate(fallbackDir, "directory") && await isPrivate(fallback, "file") ? await (0, import_promises2.stat)(fallback).catch(() => void 0) : void 0;
+    const mainAt = main3?.mtimeMs ?? -1;
+    const spareAt = spare?.mtimeMs ?? -1;
+    if (memory && memory.at >= Math.max(mainAt, spareAt))
+      return { value: memory.value, temporary: true };
+    if (spare && spareAt >= mainAt)
+      return { value: await readText(fallback) || void 0, temporary: true };
+    return { value: await readText(path) || void 0, temporary: false };
+  }
+  async function unsaved(value, elsewhere) {
+    const token = tokenOf(value);
+    return elsewhere && token !== void 0 && token !== tokenOf(await readText(path));
+  }
   return {
-    read: () => (0, import_promises2.readFile)(path, "utf8").then((s2) => s2.trim() || void 0, () => void 0),
+    async read() {
+      const found = await latest();
+      temporary = await unsaved(found.value, found.temporary);
+      return found.value;
+    },
     // Every write renames a new file into place, so the inode changes even when time and size do not.
-    stamp: () => (0, import_promises2.stat)(path).then((s2) => `${s2.ino}:${s2.mtimeMs}:${s2.size}`, () => void 0),
+    async stamp() {
+      const of = (file) => (0, import_promises2.stat)(file).then((s2) => `${s2.ino}:${s2.mtimeMs}:${s2.size}`, () => "");
+      const memory = kit.sessionMemory.get(path);
+      const parts = [await of(path), await of(fallback), memory ? `${memory.at}:${memory.count}` : ""];
+      return parts.some(Boolean) ? parts.join("|") : void 0;
+    },
     async write(token) {
-      if (!token)
-        return (0, import_promises2.rm)(path, { force: true });
-      await (0, import_promises2.mkdir)((0, import_node_path3.dirname)(path), { recursive: true, mode: 448 });
-      const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
       try {
-        await (0, import_promises2.writeFile)(temporary, token, { mode: 384, flag: "wx" });
-        await (0, import_promises2.rename)(temporary, path);
-      } finally {
-        await (0, import_promises2.rm)(temporary, { force: true });
+        if (token) {
+          await (0, import_promises2.mkdir)((0, import_node_path4.dirname)(path), { recursive: true, mode: 448 });
+          await replaceFile(path, token);
+        } else {
+          await (0, import_promises2.rm)(path, { force: true });
+        }
+        kit.sessionMemory.delete(path);
+        temporary = false;
+        await (0, import_promises2.rm)(fallbackDir, { recursive: true, force: true }).catch(() => {
+        });
+        return;
+      } catch {
       }
-    }
+      temporary = await unsaved(token, true);
+      try {
+        await (0, import_promises2.mkdir)(fallbackDir, { mode: 448 }).catch((error) => {
+          if (error.code !== "EEXIST")
+            throw error;
+        });
+        if (!await isPrivate(fallbackDir, "directory"))
+          throw new Error("The fallback directory is not ours.");
+        await replaceFile(fallback, token ?? "");
+        kit.sessionMemory.delete(path);
+      } catch {
+        const count = (kit.sessionMemory.get(path)?.count ?? 0) + 1;
+        kit.sessionMemory.set(path, { value: token, at: Date.now(), count });
+      }
+    },
+    temporary: () => temporary
   };
 }
 var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR", "ENOENT"]);
 function trialStartPlaces(kit) {
   let account = "user";
   try {
-    account = (0, import_node_os2.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
+    account = (0, import_node_os3.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
   } catch {
   }
-  return [(0, import_node_path3.join)(home(kit), "trial-start"), (0, import_node_path3.join)((0, import_node_os2.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
+  return [(0, import_node_path4.join)(home(kit), "trial-start"), (0, import_node_path4.join)((0, import_node_os3.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
 }
 async function localTrial(kit) {
   let path = "";
@@ -48070,13 +48389,13 @@ async function localTrial(kit) {
     }
   }
   if (value === void 0)
-    return { deadline: Date.now() + trialMs(kit.config), startedNow: false };
+    return { deadline: trialDeadline(kit.config, Date.now()), startedNow: false };
   let started = Number(value);
   if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
     started = Date.now();
     const temporary = path + "." + (0, import_node_crypto2.randomUUID)();
     try {
-      await (0, import_promises2.mkdir)((0, import_node_path3.dirname)(path), { recursive: true, mode: 448 });
+      await (0, import_promises2.mkdir)((0, import_node_path4.dirname)(path), { recursive: true, mode: 448 });
       await (0, import_promises2.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
       await (0, import_promises2.rename)(temporary, path);
     } catch {
@@ -48085,14 +48404,14 @@ async function localTrial(kit) {
       });
     }
   }
-  return { deadline: started + trialMs(kit.config), startedNow };
+  return { deadline: trialDeadline(kit.config, started), startedNow };
 }
 
 // packages/kit-node/dist/promo.js
 var import_node_crypto3 = require("node:crypto");
-var import_node_fs = require("node:fs");
-var import_node_os3 = require("node:os");
-var import_node_path4 = require("node:path");
+var import_node_fs2 = require("node:fs");
+var import_node_os4 = require("node:os");
+var import_node_path5 = require("node:path");
 
 // packages/kit-node/dist/license/mcp-host.js
 var noted;
@@ -48145,10 +48464,13 @@ var MAX_IMAGE_BYTES = 25e4;
 var IMAGE_DOWNLOAD_MS = 15e3;
 var IMAGE_FRESH_MS = 7 * DAY_MS;
 var IMAGE_TYPES = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
+var NEW_USER_MS = DAY_MS;
 var REPORT_DELAY_MS = 1500;
 var MAX_QUEUE = 200;
 var INSTALL_ID = /^[A-Za-z0-9_:-]{8,64}$/;
-var withoutPicture = (item) => {
+var iconOnly = (item) => {
+  if (item.image && item.imageRatio === "1:1")
+    return item;
   const { image: _image, imageRatio: _ratio, ...plain } = item;
   return plain;
 };
@@ -48161,6 +48483,10 @@ function doNotTrack() {
   const v2 = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
   return v2 !== "" && v2 !== "0" && v2 !== "false";
 }
+var withoutPicture = (item) => {
+  const { image: _image, imageRatio: _ratio, ...plain } = item;
+  return plain;
+};
 function offlineDirectory(locale) {
   const zh2 = locale === "zh";
   return [{
@@ -48174,14 +48500,19 @@ function offlineDirectory(locale) {
 }
 function createPromoKit(config2) {
   const env2 = (name) => process.env[`${config2.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path4.join)(env2("HOME"), "yunfan") : (0, import_node_path4.join)((0, import_node_os3.homedir)(), ".yunfan"));
-  const stateFile = () => (0, import_node_path4.join)(dir(), "promo-state.json");
-  const installFile = () => (0, import_node_path4.join)(dir(), `promo-install-${config2.app}`);
-  const queueFile = () => (0, import_node_path4.join)(dir(), `promo-events-${config2.app}.json`);
-  const manifestFile = (key) => (0, import_node_path4.join)(dir(), `promo-manifest-${config2.app}-${key}.json`);
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path5.join)(env2("HOME"), "yunfan") : (0, import_node_path5.join)((0, import_node_os4.homedir)(), ".yunfan"));
+  const stateFile = () => (0, import_node_path5.join)(dir(), "promo-state.json");
+  const installFile = () => (0, import_node_path5.join)(dir(), `promo-install-${config2.app}`);
+  const queueFile = () => (0, import_node_path5.join)(dir(), `promo-events-${config2.app}.json`);
+  const manifestFile = (key) => (0, import_node_path5.join)(dir(), `promo-manifest-${config2.app}-${key}.json`);
   const installedDirs2 = { ...INSTALLED_DIRS, ...config2.installedDirs };
   let shownThisSession = 0;
   const picked = /* @__PURE__ */ new Map();
+  function remember(item, form) {
+    const known = { item, form };
+    picked.set(form + ":" + item.id, known);
+    picked.set(item.id, known);
+  }
   const failedUntil = /* @__PURE__ */ new Map();
   let origin;
   let host;
@@ -48191,20 +48522,55 @@ function createPromoKit(config2) {
   let installId;
   const readJson = (file) => {
     try {
-      return JSON.parse((0, import_node_fs.readFileSync)(file, "utf8"));
+      return JSON.parse((0, import_node_fs2.readFileSync)(file, "utf8"));
     } catch {
       return void 0;
     }
   };
   const writeJson = (file, value) => {
     try {
-      (0, import_node_fs.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs2.mkdirSync)(dir(), { recursive: true });
       const tmp = `${file}.${process.pid}.tmp`;
-      (0, import_node_fs.writeFileSync)(tmp, JSON.stringify(value));
-      (0, import_node_fs.renameSync)(tmp, file);
+      (0, import_node_fs2.writeFileSync)(tmp, JSON.stringify(value));
+      (0, import_node_fs2.renameSync)(tmp, file);
     } catch {
     }
   };
+  const prefFile = () => (0, import_node_path5.join)(dir(), "promo-preference.json");
+  const preference = (value) => {
+    if (value)
+      writeJson(prefFile(), value);
+    const v2 = readJson(prefFile());
+    return v2 === "standard" || v2 === "off" ? v2 : "personal";
+  };
+  const activityFile = () => (0, import_node_path5.join)(dir(), "promo-activity.json");
+  const activity = () => {
+    const saved = readJson(activityFile());
+    const recent = /* @__PURE__ */ Object.create(null);
+    const paid = /* @__PURE__ */ new Set();
+    if (saved && typeof saved === "object")
+      for (const [app2, entry] of Object.entries(saved)) {
+        if (!/^[a-z][a-z0-9-]{0,31}$/.test(app2) || !Number.isFinite(entry?.at))
+          continue;
+        recent[app2] = entry.at;
+        if (entry.pro === true)
+          paid.add(app2);
+      }
+    return { recent, paid };
+  };
+  let lastTier;
+  function noteActivity(tier2) {
+    if (lastTier === tier2 || preference() !== "personal" || feedOff())
+      return;
+    const { recent, paid } = activity();
+    const data = /* @__PURE__ */ Object.create(null);
+    for (const [id, at2] of Object.entries(recent))
+      if (paid.has(id) || Date.now() - at2 < 30 * DAY_MS)
+        data[id] = { at: at2, pro: paid.has(id) };
+    data[config2.app] = { at: Date.now(), pro: tier2 === "pro" };
+    writeJson(activityFile(), data);
+    lastTier = tier2;
+  }
   const writeState = (state) => writeJson(stateFile(), state);
   const readState = () => {
     let state = readPromoState(readJson(stateFile()));
@@ -48220,35 +48586,55 @@ function createPromoKit(config2) {
       changed = true;
       const r2 = noted2.referral;
       if (r2) {
-        report2({ id: r2.campaign, app: config2.app, title: "", body: "", url: "", ...r2.version !== void 0 && { version: r2.version }, ...r2.variant && { variant: r2.variant } }, "installed");
+        report2({ id: r2.campaign, ...r2.decision && { decision: r2.decision }, ...r2.placement && { placement: r2.placement }, app: config2.app, title: "", body: "", url: "", ...r2.version !== void 0 && { version: r2.version }, ...r2.variant && { variant: r2.variant } }, "installed");
       }
     }
     if (changed)
       writeState(state);
     return state;
   };
-  const isInstalled = (app) => {
-    const folder = installedDirs2[app];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs.existsSync)((0, import_node_path4.join)((0, import_node_os3.homedir)(), folder));
+  const welcomeFile = () => (0, import_node_path5.join)(dir(), "promo-welcome.json");
+  const readWelcome = () => {
+    const saved = readJson(welcomeFile());
+    const record2 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v2]) => ok(v2)));
+    return {
+      apps: record2(saved?.apps, (v2) => v2 === "due" || v2 === "done"),
+      shown: record2(saved?.shown, (v2) => typeof v2 === "number")
+    };
+  };
+  const welcomeDue = (request, state, saved) => {
+    const known = saved.apps[config2.app];
+    if (known)
+      return known === "due";
+    const first = state.used?.[config2.app];
+    if (!(request.newUser ?? (first === void 0 || Date.now() - first < NEW_USER_MS)))
+      return false;
+    saved.apps[config2.app] = "due";
+    writeJson(welcomeFile(), saved);
+    return true;
+  };
+  const isInstalled = (app2) => {
+    const folder = installedDirs2[app2];
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs2.existsSync)((0, import_node_path5.join)((0, import_node_os4.homedir)(), folder));
   };
   const install = () => {
     if (installId)
       return installId;
     try {
-      const saved = (0, import_node_fs.readFileSync)(installFile(), "utf8").trim();
+      const saved = (0, import_node_fs2.readFileSync)(installFile(), "utf8").trim();
       if (INSTALL_ID.test(saved))
         return installId = saved;
     } catch {
     }
     const created = `inst_${(0, import_node_crypto3.randomUUID)().replace(/-/g, "").slice(0, 24)}`;
     try {
-      (0, import_node_fs.mkdirSync)(dir(), { recursive: true });
-      (0, import_node_fs.writeFileSync)(installFile(), created, { mode: 384 });
+      (0, import_node_fs2.mkdirSync)(dir(), { recursive: true });
+      (0, import_node_fs2.writeFileSync)(installFile(), created, { mode: 384 });
     } catch {
     }
     return installId = created;
   };
-  const imageFile = (url) => (0, import_node_path4.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url).digest("hex").slice(0, 16)}.json`);
+  const imageFile = (url) => (0, import_node_path5.join)(dir(), `promo-image-${(0, import_node_crypto3.createHash)("sha256").update(url).digest("hex").slice(0, 16)}.json`);
   const downloads = /* @__PURE__ */ new Map();
   async function download(url) {
     try {
@@ -48286,6 +48672,7 @@ function createPromoKit(config2) {
   const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
   function query(request) {
     const q2 = new URLSearchParams({ app: config2.app, locale: request.locale, tier: request.tier });
+    q2.set("rank", preference() === "personal" ? "1" : "0");
     if (request.host)
       q2.set("host", request.host);
     const os2 = osName();
@@ -48294,11 +48681,9 @@ function createPromoKit(config2) {
     const version = request.version ?? config2.version;
     if (version)
       q2.set("v", version);
-    if (request.placement === PROMO_PAYWALL_PLACEMENT) {
+    if (request.placement === PROMO_PAYWALL_PLACEMENT)
       q2.set("placement", request.placement);
-      q2.set("caps", "inline,image");
-    } else
-      q2.set("caps", request.form === "inline" ? "inline" : "popup,image");
+    q2.set("caps", request.form === "inline" ? "inline,image" : "popup,image");
     return q2;
   }
   async function manifest(request, origin_) {
@@ -48310,16 +48695,16 @@ function createPromoKit(config2) {
     const now = Date.now();
     const age = valid ? now - Math.min(cached.at, now) : Infinity;
     const paywall = request.placement === PROMO_PAYWALL_PLACEMENT;
-    const paidMenu = request.tier === "pro" && request.placement === PROMO_TOOLS_PLACEMENT;
-    if (!paywall && !paidMenu && valid && age < valid.ttlSeconds * 1e3)
-      return valid;
+    const revalidate = paywall || request.tier === "pro" && request.placement === PROMO_TOOLS_PLACEMENT;
+    if (!revalidate && valid && age < valid.ttlSeconds * 1e3)
+      return feedOff(request.host) ? { ...valid, ranking: void 0 } : valid;
     const offline = !origin_ || feedOff(request.host) || (failedUntil.get(key) ?? 0) > now;
     if (!offline) {
       try {
         const url = new URL("/billing/v1/promo/manifest", origin_);
         url.search = params.toString();
         const headers = {};
-        if (paidMenu || paywall)
+        if (revalidate)
           headers["cache-control"] = "no-cache";
         if (valid && cached.revision)
           headers["if-none-match"] = `"${cached.revision}"`;
@@ -48339,7 +48724,9 @@ function createPromoKit(config2) {
       }
       failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
     }
-    return !paywall && valid && age < MAX_STALE_MS ? valid : void 0;
+    if (paywall || !valid || age >= MAX_STALE_MS)
+      return void 0;
+    return feedOff(request.host) || age >= valid.ttlSeconds * 1e3 ? { ...valid, ranking: void 0 } : valid;
   }
   function loadQueue() {
     if (!queue) {
@@ -48399,6 +48786,7 @@ function createPromoKit(config2) {
     const events = loadQueue();
     events.push({
       campaign: item.id,
+      ...item.decision && { decision: item.decision },
       ...item.version !== void 0 && { version: item.version },
       ...item.variant && { variant: item.variant },
       event,
@@ -48424,7 +48812,7 @@ function createPromoKit(config2) {
   async function current(request) {
     const file = env2("PROMO_MANIFEST_FILE");
     const found = file ? parsePromoManifest(readJson(file)) : await manifest(request, request.origin);
-    if (found && !file && !config2.standaloneMenu && request.placement !== PROMO_PAYWALL_PLACEMENT)
+    if (found && !file && !config2.standaloneMenu)
       warmImages(found);
     return found;
   }
@@ -48434,7 +48822,7 @@ function createPromoKit(config2) {
     if (warmed.has(key) || feedOff())
       return;
     warmed.add(key);
-    const urls = [...new Set(found.items.map((item) => item.image).filter((url) => typeof url === "string" && isSiteUrl(url)))].slice(0, 4);
+    const urls = [...new Set(found.items.map((item) => iconOnly(item).image).filter((url) => typeof url === "string" && isSiteUrl(url)))].slice(0, 4);
     for (const url of urls) {
       const saved = readJson(imageFile(url));
       const fresh = typeof saved?.at === "number" && Date.now() - Math.min(saved.at, Date.now()) <= IMAGE_FRESH_MS;
@@ -48451,10 +48839,12 @@ function createPromoKit(config2) {
     origin = request.origin ?? origin;
     host = request.host;
     tier = request.tier;
+    noteActivity(tier);
     if (loadQueue().length)
       scheduleReport();
   };
   return {
+    preference,
     opened(request) {
       try {
         if (!request.origin || feedOff(request.host) || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1")
@@ -48484,23 +48874,37 @@ function createPromoKit(config2) {
         if (state.disabled)
           return [];
         const live = await current({ ...request, completed: 0, placement: PROMO_TOOLS_PLACEMENT });
-        const items = pickPromoTools({
-          items: live?.items ?? (config2.standaloneMenu ? offlineDirectory(request.locale) : []),
+        const pref = preference();
+        const { recent, paid } = activity();
+        const options = {
           state,
           self: config2.app,
-          isInstalled,
-          now: Date.now()
-        }).map(withoutPicture);
+          now: Date.now(),
+          recentApps: recent,
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          isInstalled: (app2) => isInstalled(app2) || paid.has(app2) || !!config2.ownsProduct?.(app2)
+        };
+        const menu = (items2) => pickPromoTools({
+          ...options,
+          items: pref === "off" ? items2.filter((i4) => i4.app === "zhiyuanv") : items2
+        });
         if (config2.standaloneMenu) {
+          const items2 = live?.items ?? offlineDirectory(request.locale);
+          const selected = menu(items2).map(withoutPicture);
           picked.clear();
-          if (!live || eventsOff())
-            return items;
+          if (live && !eventsOff())
+            for (const item of selected)
+              picked.set(item.id, { item, form: request.form });
+          return selected;
         }
+        if (!live)
+          return pref === "off" ? [] : void 0;
+        const items = await Promise.all(menu(live.items).map((item) => inlineImage(iconOnly(item))));
         for (const item of items)
-          picked.set(item.id, { item, form: request.form });
+          remember(item, request.form);
         return items;
       } catch {
-        return [];
+        return void 0;
       }
     },
     async next(request) {
@@ -48508,7 +48912,11 @@ function createPromoKit(config2) {
         request = withHost(request);
         met(request);
         const state = readState();
-        if (state.disabled)
+        const pref = preference();
+        if (state.disabled || pref === "off")
+          return void 0;
+        const welcome = request.placement === PROMO_WELCOME_PLACEMENT ? readWelcome() : void 0;
+        if (welcome && !welcomeDue(request, state, welcome))
           return void 0;
         const debug = env2("PROMO_DEBUG") === "1";
         const live = await current(request);
@@ -48520,11 +48928,14 @@ function createPromoKit(config2) {
         const rules = live?.rules ?? PROMO_RULES;
         const preview = paywall ? void 0 : previewItem(items);
         if (preview) {
-          const item2 = await inlineImage({ ...preview, placement: request.placement });
-          picked.set(item2.id, { item: item2, form: request.form });
+          const item2 = await inlineImage(iconOnly({ ...preview, placement: request.placement }));
+          remember(item2, request.form);
           return item2;
         }
+        const { recent, paid } = activity();
         const decision = pickPromoDecision({
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          recentApps: recent,
           items,
           // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
           // turned off.
@@ -48538,7 +48949,8 @@ function createPromoKit(config2) {
           shownThisSession,
           self: config2.app,
           selfFirstSeen: debug ? 0 : state.used?.[config2.app],
-          isInstalled: debug ? () => false : isInstalled,
+          isInstalled: debug ? () => false : (app2) => paid.has(app2) || isInstalled(app2) || !!config2.ownsProduct?.(app2),
+          ...welcome && { welcomed: welcome.shown },
           installId: install(),
           now: Date.now()
         });
@@ -48546,17 +48958,17 @@ function createPromoKit(config2) {
           report2(decision.held, "held", request.form);
           return void 0;
         }
-        if (!decision.item)
+        if (!decision.item || pref !== preference())
           return void 0;
-        const item = paywall || request.form === "popup" ? await inlineImage(decision.item) : withoutPicture(decision.item);
-        picked.set(item.id, { item, form: request.form });
+        const item = await inlineImage(iconOnly(decision.item));
+        remember(item, request.form);
         return item;
       } catch {
         return void 0;
       }
     },
     event(id, event, form) {
-      const known = picked.get(id);
+      const known = picked.get(form + ":" + id) ?? picked.get(id);
       if (config2.standaloneMenu && (!known || eventsOff() || event !== "shown" && event !== "clicked"))
         return;
       if (event === "shown" && known?.item.placement === PROMO_TOOLS_PLACEMENT) {
@@ -48573,11 +48985,17 @@ function createPromoKit(config2) {
           campaign: item.id,
           at: now,
           from: config2.app,
+          ...item.decision && { decision: item.decision },
+          ...item.placement && (item.decision || item.id.startsWith("rr-")) && { placement: item.placement },
           ...item.version !== void 0 && { version: item.version },
           ...item.variant && { variant: item.variant }
         });
       }
       writeState(state);
+      if (event === "shown" && known?.item.placement === PROMO_WELCOME_PLACEMENT) {
+        const saved = readWelcome();
+        writeJson(welcomeFile(), { apps: { ...saved.apps, [config2.app]: "done" }, shown: { ...saved.shown, [known.item.app]: now } });
+      }
       if (known)
         report2(known.item, event, form);
       if (event === "shown" || event === "clicked" || event === "dismissed")
@@ -48592,6 +49010,45 @@ function createPromoKit(config2) {
     disabled: () => readPromoState(readJson(stateFile())).disabled === true,
     flush
   };
+}
+
+// packages/kit-node/dist/license/pieces.js
+function readPieces(raw) {
+  if (!Array.isArray(raw))
+    return [];
+  return raw.slice(0, 100).flatMap((one) => {
+    const expiresAt = typeof one?.expiresAt === "string" ? Date.parse(one.expiresAt) : one?.expiresAt;
+    return typeof one?.key === "string" && typeof one.data === "string" && Number.isFinite(expiresAt) && expiresAt > Date.now() ? [{ key: one.key, data: one.data, expiresAt }] : [];
+  });
+}
+function currentPiece(ctx) {
+  try {
+    return ctx.kit.config.pieces?.current();
+  } catch {
+    return void 0;
+  }
+}
+function coveredBy(ctx, pieces = ctx.pieces, piece = currentPiece(ctx)) {
+  if (!piece)
+    return void 0;
+  const same = (paid) => {
+    try {
+      return paid.key === piece.key || ctx.kit.config.pieces.same(paid.data, piece.data);
+    } catch {
+      return false;
+    }
+  };
+  return pieces.filter((paid) => paid.expiresAt > Date.now() && same(paid)).sort((a2, b3) => b3.expiresAt - a2.expiresAt)[0];
+}
+var paidForAnything = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && readPieces(state?.items).length);
+var unlocks = (ctx, state) => state?.active === true || Boolean(ctx.kit.config.pieces && coveredBy(ctx, readPieces(state?.items)));
+function pieceRequest(ctx) {
+  if (!ctx.kit.config.pieces)
+    return {};
+  const piece = currentPiece(ctx);
+  if (!piece)
+    throw new Error("There is nothing to buy yet.");
+  return { item: piece };
 }
 
 // packages/kit-node/dist/license/waiting.js
@@ -48618,12 +49075,12 @@ async function waitFor(ctx, origin, token, email) {
   ctx.waiting = ctx.waiting.slice(-MAX_WAITING);
   scheduleWait(ctx, ctx.waitPollMs);
   await writeSession(ctx, async () => {
-    let record = {};
+    let record2 = {};
     try {
-      record = JSON.parse(await ctx.storage.read() || "{}");
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    if (typeof record.token !== "string")
+    if (typeof record2.token !== "string")
       await ctx.storage.write(signedOutRecord(ctx));
   }).catch(() => {
   });
@@ -48666,7 +49123,7 @@ async function checkWaiting(ctx) {
       return;
     if (body?.connected !== true || body.entitlement !== ctx.kit.config.entitlement)
       continue;
-    if (body.active !== true && await mustPayFirst(ctx))
+    if (!paidForAnything(ctx, body) && await mustPayFirst(ctx))
       continue;
     if (ctx.disposed || round2 !== ctx.waitRound)
       return;
@@ -48694,12 +49151,12 @@ async function checkWaiting(ctx) {
     return;
   if (ctx.waiting.length !== before) {
     await writeSession(ctx, async () => {
-      let record = {};
+      let record2 = {};
       try {
-        record = JSON.parse(await ctx.storage.read() || "{}");
+        record2 = JSON.parse(await ctx.storage.read() || "{}");
       } catch {
       }
-      if (typeof record.token !== "string")
+      if (typeof record2.token !== "string")
         await ctx.storage.write(signedOutRecord(ctx));
     }).catch(() => {
     });
@@ -48707,17 +49164,17 @@ async function checkWaiting(ctx) {
   scheduleWait(ctx, ctx.waiting.some((w2) => Date.now() < w2.fastUntil) ? ctx.waitPollMs : WAIT_SLOW_MS);
 }
 async function parkUnpaidSession(ctx) {
-  if (ctx.current.pro || !ctx.current.connected || !await mustPayFirst(ctx))
+  if (ctx.current.pro || ctx.pieces.length || !ctx.current.connected || !await mustPayFirst(ctx))
     return;
   await writeSession(ctx, async () => {
     if (ctx.current.pro || !ctx.current.connected)
       return;
-    let record = {};
+    let record2 = {};
     try {
-      record = JSON.parse(await ctx.storage.read() || "{}");
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    if (typeof record.token !== "string" || typeof record.origin !== "string")
+    if (typeof record2.token !== "string" || typeof record2.origin !== "string")
       return;
     let currentOrigin;
     try {
@@ -48725,15 +49182,15 @@ async function parkUnpaidSession(ctx) {
     } catch {
       return;
     }
-    if (record.origin !== currentOrigin)
+    if (record2.origin !== currentOrigin)
       return;
-    if (typeof record.checkoutUrl === "string")
+    if (typeof record2.checkoutUrl === "string")
       return;
-    const response = await entitlement(record.origin, record.token).catch(() => null);
+    const response = await entitlement(record2.origin, record2.token).catch(() => null);
     if (!response?.ok)
       return;
     const latest = await response.json().catch(() => null);
-    if (!latest || latest.active === true || latest.connected !== true) {
+    if (!latest || paidForAnything(ctx, latest) || latest.connected !== true) {
       if (latest)
         applyEntitlement(ctx, latest);
       return;
@@ -48743,8 +49200,8 @@ async function parkUnpaidSession(ctx) {
     ctx.lastCheck = 0;
     const now = Date.now();
     ctx.waiting = [
-      ...ctx.waiting.filter((w2) => w2.token !== record.token),
-      { origin: record.origin, token: record.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
+      ...ctx.waiting.filter((w2) => w2.token !== record2.token),
+      { origin: record2.origin, token: record2.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
     ].slice(-MAX_WAITING);
     await ctx.storage.write(signedOutRecord(ctx));
     update(ctx, false);
@@ -48756,14 +49213,14 @@ async function parkUnpaidSession(ctx) {
 function hydrateSession(ctx) {
   return ctx.hydrated ??= (async () => {
     try {
-      const record = JSON.parse(await ctx.storage.read() || "{}");
-      const remembered = record.lastSignIn;
+      const record2 = JSON.parse(await ctx.storage.read() || "{}");
+      const remembered = record2.lastSignIn;
       if (typeof remembered === "string" && remembered.trim() && !ctx.lastSignIn) {
         ctx.lastSignIn = remembered.trim().slice(0, 254);
         ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
       }
-      if (typeof record.token !== "string" && Array.isArray(record.waiting) && !ctx.waiting.length) {
-        ctx.waiting = record.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
+      if (typeof record2.token !== "string" && Array.isArray(record2.waiting) && !ctx.waiting.length) {
+        ctx.waiting = record2.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
         scheduleWait(ctx, ctx.waitPollMs);
       }
     } catch {
@@ -48844,7 +49301,12 @@ var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
   "expired_nudge_shown",
   "md_seen",
   "onboarding_dismiss",
-  "skill_load"
+  "skill_load",
+  "entry_milestone_view",
+  "tools_register_fail",
+  "service_start_fail",
+  // A desktop app was started. It is sent on its own like any other count, so someone who installs and only looks is seen.
+  "app_launch"
 ]);
 function inferNodeHost(kit) {
   const forced = process.env[env(kit, "HOST")];
@@ -48853,26 +49315,27 @@ function inferNodeHost(kit) {
   if (process.env.ANTIGRAVITY_CONFIG_DIR)
     return "antigravity";
   if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
-    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
-    if (app.includes("cursor"))
+    const app2 = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
+    if (app2.includes("cursor"))
       return "cursor";
-    if (app.includes("windsurf"))
+    if (app2.includes("windsurf"))
       return "windsurf";
-    if (app.includes("trae"))
+    if (app2.includes("trae"))
       return "trae";
-    if (app.includes("qoder"))
+    if (app2.includes("qoder"))
       return "qoder";
     return "vscode";
   }
   return "cli";
 }
-async function sendPendingTelemetry(ctx) {
-  if (ctx.disposed || !ctx.pendingEvents.size)
+async function sendPendingTelemetry(ctx, last = false) {
+  const queue = last ? new Map(ctx.pendingEvents) : ctx.pendingEvents;
+  if (ctx.disposed && !last || !queue.size)
     return;
   if (awaitingMcpClient())
     return;
   if (runsInClaude(ctx.detectedHost || inferNodeHost(ctx.kit))) {
-    ctx.pendingEvents.clear();
+    queue.clear();
     return;
   }
   let origin;
@@ -48889,8 +49352,8 @@ async function sendPendingTelemetry(ctx) {
       const clean = p.replace(/\\/g, "/");
       return process.platform === "win32" ? clean.toLowerCase() : clean;
     };
-    const sysTmp = norm((0, import_node_os4.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os4.homedir)()].filter(Boolean).map(norm);
+    const sysTmp = norm((0, import_node_os5.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os5.homedir)()].filter(Boolean).map(norm);
     for (const h2 of homesToCheck) {
       if (h2 === sysTmp || h2.startsWith(sysTmp + "/") || h2.startsWith("/tmp/") || h2.startsWith("/private/tmp/") || h2.includes("/var/folders/") || h2.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h2.includes(marker))) {
         return;
@@ -48898,14 +49361,15 @@ async function sendPendingTelemetry(ctx) {
     }
   }
   const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  if (ctx.disposed || !id || !ctx.pendingEvents.size)
+  if (ctx.disposed && !last || !id || !queue.size)
     return;
-  await (ctx.trial ??= startTrial(ctx));
+  await (last ? ctx.trial?.catch(() => {
+  }) : ctx.trial ??= startTrial(ctx));
   const events = {};
-  for (const [k2, v2] of ctx.pendingEvents.entries())
+  for (const [k2, v2] of queue.entries())
     events[k2] = v2;
-  ctx.pendingEvents.clear();
-  const tier = usageTier(ctx);
+  queue.clear();
+  const tier = !ctx.current.pro && await storedSessionIsPro(ctx, origin) ? "pro" : usageTier(ctx);
   const os2 = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
   const hostName = refineTelemetryHost(ctx.detectedHost) || inferNodeHost(ctx.kit);
   let language;
@@ -48913,7 +49377,7 @@ async function sendPendingTelemetry(ctx) {
     language = ctx.kit.config.language?.();
   } catch {
   }
-  await telemetryRequest(origin, {
+  const counts = {
     product: ctx.kit.config.id,
     installId: id,
     host: hostName,
@@ -48923,8 +49387,12 @@ async function sendPendingTelemetry(ctx) {
     ...language && /^[A-Za-z-]{2,10}$/.test(language) && { language },
     tier,
     events
-  }).catch(() => {
-  });
+  };
+  if (last)
+    await telemetryLastRequest(origin, counts, LAST_SEND_TIMEOUT_MS);
+  else
+    await telemetryRequest(origin, counts).catch(() => {
+    });
 }
 function track(ctx, event, count = 1, hostHint) {
   if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
@@ -48943,9 +49411,36 @@ function track(ctx, event, count = 1, hostHint) {
   }
   if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
     countForReview(ctx, event, count);
+  sendBeforeExit(ctx);
   if (ctx.telemetryTimer)
     return;
   scheduleTelemetry(ctx);
+}
+var waitingAtExit = /* @__PURE__ */ new Set();
+var exitHooked = false;
+function sendBeforeExit(ctx) {
+  waitingAtExit.add(ctx);
+  if (exitHooked)
+    return;
+  exitHooked = true;
+  process.once("beforeExit", () => {
+    exitHooked = false;
+    const all2 = [...waitingAtExit];
+    waitingAtExit.clear();
+    for (const one of all2) {
+      if (one.disposed || !one.pendingEvents.size)
+        continue;
+      clearTimeout(one.telemetryTimer);
+      one.telemetryTimer = void 0;
+      const waiting = new Map(one.pendingEvents);
+      void sendPendingTelemetry(one, true).then(() => {
+        for (const [event, n2] of waiting)
+          if (one.pendingEvents.get(event) === n2)
+            one.pendingEvents.delete(event);
+      }, () => {
+      });
+    }
+  });
 }
 function scheduleTelemetry(ctx) {
   ctx.telemetryTimer = setTimeout(() => {
@@ -48956,6 +49451,13 @@ function scheduleTelemetry(ctx) {
       void sendPendingTelemetry(ctx);
   }, 800);
   ctx.telemetryTimer.unref();
+}
+var LAST_SEND_TIMEOUT_MS = 1500;
+function sendLastTelemetry(ctx) {
+  waitingAtExit.delete(ctx);
+  if (ctx.pendingEvents.size)
+    void sendPendingTelemetry(ctx, true).catch(() => {
+    });
 }
 async function flushTelemetry(ctx) {
   if (ctx.telemetryTimer) {
@@ -48985,15 +49487,15 @@ function updateSteps(host, entry = process.argv[1] ?? "") {
     return void 0;
   const cached = /\/\.(claude|codex|qoder|codebuddy)[^/]*\/(?:.*\/)?plugins\/cache\/([^/]+)\/([^/]+)\//.exec(path);
   if (cached && SAFE_NAME.test(cached[2]) && SAFE_NAME.test(cached[3])) {
-    const [, app, market, name] = cached;
-    if (app === "claude") {
+    const [, app2, market, name] = cached;
+    if (app2 === "claude") {
       if (/^(?:claude|anthropic)-/.test(market))
         return void 0;
       return { how: "command", command: `claude plugin update ${name}@${market}` };
     }
-    if (app === "codex")
+    if (app2 === "codex")
       return { how: "command", command: "codex plugin marketplace upgrade" };
-    if (app === "qoder")
+    if (app2 === "qoder")
       return { how: "command", command: `qodercli plugins update ${name}` };
     return { how: "market" };
   }
@@ -49009,9 +49511,23 @@ function updateSteps(host, entry = process.argv[1] ?? "") {
 
 // packages/kit-node/dist/license/session.js
 var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
+var CLOCK_SKEW_MS = 5e3;
 var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
 var CATALOG_CACHE_TTL_MS = 10 * 6e4;
 var catalogCache = /* @__PURE__ */ new Map();
+function toPiecePricing(entry) {
+  if (!entry.item)
+    return void 0;
+  const { priceCents: _cents, priceEn: _en, billingPeriod: _period, cardBillingPeriod: _card, trialDays: _trial, copy: _copy, ...whole } = toLivePricing(entry);
+  return {
+    ...whole,
+    passPeriod: "year",
+    priceFen: entry.item.priceFen,
+    priceZh: entry.item.priceCny,
+    ...entry.item.priceCents && { priceCents: entry.item.priceCents },
+    ...entry.item.priceUsd && { priceEn: entry.item.priceUsd }
+  };
+}
 function toLivePricing(entry) {
   const copyZh = entry.pricingCopy?.zh && Object.keys(entry.pricingCopy.zh).length > 0 ? { ...entry.pricingCopy.zh } : void 0;
   const copyEn = entry.pricingCopy?.en && Object.keys(entry.pricingCopy.en).length > 0 ? { ...entry.pricingCopy.en } : void 0;
@@ -49020,7 +49536,7 @@ function toLivePricing(entry) {
     priceZh: entry.priceCny,
     ...typeof entry.priceCents === "number" && entry.priceCents > 0 && { priceCents: entry.priceCents },
     ...typeof entry.priceUsd === "string" && entry.priceUsd && { priceEn: entry.priceUsd },
-    ...entry.billingPeriod === "month" && { billingPeriod: "month" },
+    ...entry.billingPeriod && { billingPeriod: entry.billingPeriod },
     ...entry.passPeriod === "year" && { passPeriod: "year" },
     ...entry.cardBillingPeriod && { cardBillingPeriod: entry.cardBillingPeriod },
     ...typeof entry.trialDays === "number" && entry.trialDays > 0 && { trialDays: entry.trialDays },
@@ -49037,16 +49553,17 @@ function shouldFetchLivePricing(origin) {
     return false;
   return true;
 }
-async function resolveLivePricing(origin, productId) {
+async function resolveLivePricing(origin, productId, byPiece = false) {
+  const price = (from) => (byPiece ? from.pieces : from.products).get(productId);
   if (!shouldFetchLivePricing(origin))
     return void 0;
   const now = Date.now();
   let entry = catalogCache.get(origin);
   if (entry && entry.products.size > 0 && now - entry.at < CATALOG_CACHE_TTL_MS) {
-    return entry.products.get(productId);
+    return price(entry);
   }
   if (!entry) {
-    entry = { at: 0, products: /* @__PURE__ */ new Map(), latest: /* @__PURE__ */ new Map() };
+    entry = { at: 0, products: /* @__PURE__ */ new Map(), pieces: /* @__PURE__ */ new Map(), latest: /* @__PURE__ */ new Map() };
     catalogCache.set(origin, entry);
   }
   if (!entry.pending) {
@@ -49060,16 +49577,21 @@ async function resolveLivePricing(origin, productId) {
         if (!Array.isArray(body?.products))
           return;
         const next = /* @__PURE__ */ new Map();
+        const pieces = /* @__PURE__ */ new Map();
         const latest = /* @__PURE__ */ new Map();
         for (const item of body.products) {
           if (item && typeof item.id === "string" && typeof item.priceFen === "number" && typeof item.priceCny === "string") {
             next.set(item.id, toLivePricing(item));
+            const piece = toPiecePricing(item);
+            if (piece)
+              pieces.set(item.id, piece);
             if (typeof item.latestVersion === "string")
               latest.set(item.id, item.latestVersion);
           }
         }
         if (next.size > 0) {
           target.products = next;
+          target.pieces = pieces;
           target.latest = latest;
           target.at = Date.now();
         }
@@ -49086,7 +49608,7 @@ async function resolveLivePricing(origin, productId) {
       timer.unref?.();
     })
   ]);
-  return entry.products.get(productId);
+  return price(entry);
 }
 function newVersion(ctx, origin) {
   const { id, version } = ctx.kit.config;
@@ -49106,12 +49628,12 @@ async function rememberSignIn(ctx, id) {
   ctx.lastSignIn = clean;
   ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
   await writeSession(ctx, async () => {
-    let record = {};
+    let record2 = {};
     try {
-      record = JSON.parse(await ctx.storage.read() || "{}");
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    await ctx.storage.write(JSON.stringify({ ...record, lastSignIn: ctx.lastSignIn }));
+    await ctx.storage.write(JSON.stringify({ ...record2, lastSignIn: ctx.lastSignIn }));
   }).catch(() => {
   });
 }
@@ -49129,6 +49651,14 @@ async function loadApplePurchase(ctx) {
   ctx.appleTx = found?.transactionId ? found : void 0;
   return ctx.appleTx;
 }
+async function storedSessionIsPro(ctx, origin) {
+  try {
+    const record2 = JSON.parse(await ctx.storage.read() || "{}");
+    return record2.origin === origin && typeof record2.token === "string" && !record2.proPieces && typeof record2.proVerifiedAt === "number" && record2.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record2.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
+  } catch {
+    return false;
+  }
+}
 var serverSaysPro = (ctx, state) => state?.connected === true && state.active === true && state.entitlement === ctx.kit.config.entitlement;
 function applyEntitlement(ctx, state) {
   ctx.lastCheck = Date.now();
@@ -49138,12 +49668,15 @@ function applyEntitlement(ctx, state) {
   if (!connected && state.pending === true && ctx.current.connected)
     return;
   const expiresAt = typeof state.expiresAt === "string" ? Date.parse(state.expiresAt) : NaN;
+  ctx.pieces = connected && ctx.kit.config.pieces ? readPieces(state.items) : [];
   if (active && Number.isFinite(expiresAt))
     ctx.subscription = { expiresAt, renews: state.renews === true, ...state.trial === true && { trial: true } };
   else
     delete ctx.subscription;
+  const pastExpiry = Number.isFinite(expiresAt) && expiresAt <= Date.now();
+  ctx.expired = connected && !active && (state.expired === true || pastExpiry) && state.entitlement === ctx.kit.config.entitlement;
   const refundUntil = typeof state.refundEligibleUntil === "string" ? Date.parse(state.refundEligibleUntil) : NaN;
-  if (active && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
+  if ((active || ctx.pieces.length) && !ctx.subscription?.renews && Number.isFinite(refundUntil) && refundUntil > Date.now())
     ctx.refundEligibleUntil = refundUntil;
   else
     delete ctx.refundEligibleUntil;
@@ -49154,13 +49687,24 @@ function applyEntitlement(ctx, state) {
   update(ctx, active, connected, account);
 }
 function update(ctx, pro, connected = false, account, signInAgain = false) {
-  const effectivePro = pro || Boolean(ctx.appleTx?.transactionId);
+  ctx.ownsAll = pro;
+  if (!connected && !signInAgain)
+    ctx.pieces = [];
+  const piece = pro ? void 0 : coveredBy(ctx);
+  const item = ctx.kit.config.pieces && {
+    chosen: Boolean(currentPiece(ctx)),
+    owned: pro,
+    count: ctx.pieces.filter((paid) => paid.expiresAt > Date.now()).length
+  };
+  const effectivePro = pro || Boolean(piece) || Boolean(ctx.appleTx?.transactionId);
   const cleanAccount = (connected || signInAgain) && account ? account : void 0;
-  const subscription = pro ? ctx.subscription : void 0;
-  const refundEligibleUntil = pro && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
+  const subscription = pro ? ctx.subscription : piece && { expiresAt: piece.expiresAt, renews: false, trial: false };
+  const refundEligibleUntil = (pro || item?.count) && !subscription?.renews ? ctx.refundEligibleUntil : void 0;
   const needsEmailLink = connected && !signInAgain && ctx.needsEmailLink === true;
+  const signInNotKept = connected && ctx.storage.temporary?.() === true;
+  const expired = connected && !effectivePro && ctx.expired === true;
   const pricing = ctx.pricing;
-  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
+  if (ctx.current.pro === effectivePro && Boolean(ctx.current.connected) === connected && ctx.current.account === cleanAccount && Boolean(ctx.current.signInAgain) === signInAgain && Boolean(ctx.current.needsEmailLink) === needsEmailLink && Boolean(ctx.current.signInNotKept) === signInNotKept && ctx.current.expiresAt === subscription?.expiresAt && ctx.current.renews === subscription?.renews && Boolean(ctx.current.trial) === Boolean(subscription?.trial) && Boolean(ctx.current.expired) === expired && ctx.current.refundEligibleUntil === refundEligibleUntil && JSON.stringify(ctx.current.item) === JSON.stringify(item) && JSON.stringify(ctx.current.newVersion) === JSON.stringify(ctx.newVersion) && JSON.stringify(ctx.current.pricing) === JSON.stringify(pricing))
     return;
   ctx.current = {
     pro: effectivePro,
@@ -49169,8 +49713,11 @@ function update(ctx, pro, connected = false, account, signInAgain = false) {
     ...cleanAccount && { account: cleanAccount },
     ...needsEmailLink && { needsEmailLink: true },
     ...signInAgain && { signInAgain: true },
+    ...signInNotKept && { signInNotKept: true },
     ...subscription && { expiresAt: subscription.expiresAt, renews: subscription.renews, ...subscription.trial && { trial: true } },
+    ...expired && { expired: true },
     ...refundEligibleUntil !== void 0 && { refundEligibleUntil },
+    ...item && { item },
     ...pricing && { pricing },
     ...ctx.newVersion && { newVersion: ctx.newVersion },
     ...ctx.lastSignIn && { lastSignIn: ctx.lastSignIn }
@@ -49184,6 +49731,11 @@ function notify(ctx) {
     } catch {
     }
   }
+}
+function followPiece(ctx) {
+  if (!ctx.kit.config.pieces)
+    return;
+  update(ctx, ctx.ownsAll, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
 }
 async function sessionChangedElsewhere(ctx) {
   if (ctx.sessionStamp === void 0 || ctx.ownWrites > 0)
@@ -49203,32 +49755,35 @@ async function rememberProCheck(ctx, token, active, account) {
     if (version !== ctx.generation || ctx.disposed)
       return;
     const before = await storageStamp(ctx.storage);
-    let record;
+    let record2;
     try {
-      record = JSON.parse(await ctx.storage.read() || "{}");
+      record2 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
       return;
     }
-    if (record.token !== token)
+    if (record2.token !== token)
       return;
-    const at2 = typeof record.proVerifiedAt === "number" ? record.proVerifiedAt : void 0;
-    if (active ? at2 !== void 0 && Date.now() - at2 < PRO_RECHECK_STAMP_MS && at2 <= Date.now() : at2 === void 0)
+    const at2 = typeof record2.proVerifiedAt === "number" ? record2.proVerifiedAt : void 0;
+    const pieces = !ctx.ownsAll && ctx.pieces.length ? ctx.pieces : void 0;
+    active ||= Boolean(pieces);
+    const unchanged = JSON.stringify(record2.proPieces) === JSON.stringify(pieces);
+    if (active ? unchanged && at2 !== void 0 && Date.now() - at2 < PRO_RECHECK_STAMP_MS && at2 <= Date.now() : at2 === void 0)
       return;
     if (version !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
       return;
-    const { proVerifiedAt: _at, proAccount: _account, ...rest } = record;
-    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...account && { proAccount: account } } : rest));
+    const { proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = record2;
+    await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...pieces && { proPieces: pieces }, ...account && { proAccount: account } } : rest));
   }).catch(() => {
   });
 }
-async function settlePendingToken(ctx, record, version) {
-  const pending = record.pendingToken;
+async function settlePendingToken(ctx, record2, version) {
+  const pending = record2.pendingToken;
   if (typeof pending !== "string")
-    return record;
+    return record2;
   let promote = false;
   let gone = false;
   try {
-    const response = await entitlement(record.origin, pending);
+    const response = await entitlement(record2.origin, pending);
     if (response.status === 401)
       gone = true;
     else if (response.ok) {
@@ -49238,24 +49793,24 @@ async function settlePendingToken(ctx, record, version) {
   } catch {
   }
   if (!promote && !gone)
-    return record;
+    return record2;
   return await writeSession(ctx, async () => {
     if (version !== ctx.generation || ctx.disposed)
-      return record;
+      return record2;
     const latest = JSON.parse(await ctx.storage.read() || "{}");
-    if (latest.origin !== record.origin || latest.token !== record.token || latest.pendingToken !== pending)
-      return record;
+    if (latest.origin !== record2.origin || latest.token !== record2.token || latest.pendingToken !== pending)
+      return record2;
     const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
     let next = kept;
     if (promote) {
-      const { checkoutUrl: _url, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, ...rest } = kept;
+      const { checkoutUrl: _url, cookie: _cookie, proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = kept;
       next = { ...rest, token: pending, ...typeof pendingCheckoutUrl === "string" && { checkoutUrl: pendingCheckoutUrl } };
     }
     await ctx.storage.write(JSON.stringify(next));
     return next;
-  }).catch(() => record);
+  }).catch(() => record2);
 }
-function refresh(ctx) {
+function refresh(ctx, fetchCatalog = true) {
   if (ctx.connection)
     return ctx.connection;
   const version = ctx.generation;
@@ -49271,7 +49826,7 @@ function refresh(ctx) {
         ctx.pricing = void 0;
         update(ctx, false);
       }
-      const livePricing = await resolveLivePricing(origin, ctx.kit.config.id);
+      const livePricing = fetchCatalog ? await resolveLivePricing(origin, ctx.kit.config.id, Boolean(ctx.kit.config.pieces)) : void 0;
       if (version !== ctx.generation || ctx.disposed)
         return;
       if (livePricing)
@@ -49283,29 +49838,29 @@ function refresh(ctx) {
         return;
       if (!stored)
         return update(ctx, false);
-      let record = JSON.parse(stored);
-      if (record.origin !== origin || typeof record.token !== "string")
+      let record2 = JSON.parse(stored);
+      if (record2.origin !== origin || typeof record2.token !== "string")
         return update(ctx, false);
-      record = await settlePendingToken(ctx, record, version);
+      record2 = await settlePendingToken(ctx, record2, version);
       if (version !== ctx.generation || ctx.disposed)
         return;
-      token = record.token;
-      const verifiedAt = record.proVerifiedAt;
-      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
-        offlinePro = { ...typeof record.proAccount === "string" && { account: record.proAccount.slice(0, 64) } };
+      token = record2.token;
+      const verifiedAt = record2.proVerifiedAt;
+      if (typeof verifiedAt === "number" && verifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
+        offlinePro = { ...ctx.kit.config.pieces && Array.isArray(record2.proPieces) && { pieces: readPieces(record2.proPieces) }, ...typeof record2.proAccount === "string" && { account: record2.proAccount.slice(0, 64) } };
       }
-      const response = await entitlement(origin, record.token);
+      const response = await entitlement(origin, record2.token);
       if (version !== ctx.generation || ctx.disposed)
         return;
       if (response.status === 401) {
-        if (typeof record.pendingToken === "string") {
+        if (typeof record2.pendingToken === "string") {
           token = void 0;
-          const pending = record.pendingToken;
+          const pending = record2.pendingToken;
           return await writeSession(ctx, async () => {
             if (version !== ctx.generation || ctx.disposed)
               return;
             const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (latest.token !== record.token || latest.pendingToken !== pending)
+            if (latest.token !== record2.token || latest.pendingToken !== pending)
               return;
             const checkoutUrl = latest.pendingCheckoutUrl;
             await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
@@ -49316,7 +49871,9 @@ function refresh(ctx) {
         }
         if (offlinePro) {
           ctx.lastCheck = Date.now();
-          return update(ctx, true, false, offlinePro.account, true);
+          if (offlinePro.pieces)
+            ctx.pieces = offlinePro.pieces;
+          return update(ctx, !offlinePro.pieces, false, offlinePro.account, true);
         }
         token = void 0;
         return await writeSession(ctx, async () => {
@@ -49324,7 +49881,7 @@ function refresh(ctx) {
             return;
           try {
             const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (typeof latest.token === "string" && latest.token !== record.token)
+            if (typeof latest.token === "string" && latest.token !== record2.token)
               return;
             if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
               ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
@@ -49342,19 +49899,24 @@ function refresh(ctx) {
       if (version !== ctx.generation || ctx.disposed)
         return;
       if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
-        if (await bindApplePurchaseToToken(ctx, origin, record.token, ctx.appleTx))
+        if (await bindApplePurchaseToToken(ctx, origin, record2.token, ctx.appleTx))
           state.active = true;
       }
       applyEntitlement(ctx, state);
       if (state.connected === true || state.pending !== true)
-        await rememberProCheck(ctx, record.token, serverSaysPro(ctx, state), ctx.current.account);
-      delay = state.active !== true && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
+        await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, state), ctx.current.account);
+      delay = !unlocks(ctx, state) && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
     } catch {
+      const awaited = Date.now() < ctx.fastPollUntil;
+      if (awaited)
+        delay = 2500;
       if (version === ctx.generation)
-        ctx.retryAfter = Date.now() + (Date.now() < ctx.fastPollUntil ? 2e3 : 3e4);
-      if (version === ctx.generation && offlinePro)
-        update(ctx, true, true, offlinePro.account);
-      else if (version === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
+        ctx.retryAfter = Date.now() + (awaited ? 2e3 : 3e4);
+      if (version === ctx.generation && offlinePro) {
+        if (offlinePro.pieces)
+          ctx.pieces = offlinePro.pieces;
+        update(ctx, !offlinePro.pieces, true, offlinePro.account);
+      } else if (version === ctx.generation && Date.now() - ctx.lastCheck > 15 * 6e4)
         update(ctx, false);
     } finally {
       if (version === ctx.generation && token)
@@ -49398,21 +49960,24 @@ async function sendPhoneCode(ctx, phone, localeHint) {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
     if (!ctx.loginOnly && !postPayBind) {
       try {
-        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, locale).then((flow2) => ({ ...flow2, at: Date.now() })).finally(() => {
+        let flow = ctx.pendingCheckout;
+        const freshPending = Boolean(flow && flow.origin === origin && Date.now() - (flow.at ?? 0) < 10 * 6e4);
+        const flowLocale = freshPending && (flow.locale === "zh" || flow.locale === "en") ? flow.locale : locale;
+        const newFlow = () => ctx.flowCreation ??= createCheckoutFlow(ctx.kit, origin, void 0, void 0, flowLocale, flowLocale !== locale ? flowLocale : void 0).then((next) => ({ ...next, at: Date.now() })).finally(() => {
           ctx.flowCreation = void 0;
         });
-        let flow = ctx.pendingCheckout;
-        if (!flow || flow.origin !== origin || flow.locale !== locale) {
+        if (!flow || flow.origin !== origin || !freshPending && flow.locale !== locale) {
           flow = await newFlow();
           ctx.pendingCheckout = flow;
         }
         const sendAction = isEmail ? "email/send" : "sms";
-        const sendBody = isEmail ? { email: phone, locale } : { phone };
-        let smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, locale);
+        const sendBody = isEmail ? { email: phone, locale: flowLocale } : { phone };
+        const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
+        let smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
         if (smsRes.status === 401 || smsRes.status === 403 || smsRes.status === 404 || smsRes.status === 410) {
           flow = await newFlow();
           ctx.pendingCheckout = flow;
-          smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, locale);
+          smsRes = await checkoutPost(ctx.kit, flow.url, sendAction, origin, sendBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
         }
         flow.cookie = mergeCookies(flow.cookie, smsRes);
         if (smsRes.status !== 204)
@@ -49452,9 +50017,9 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
     try {
       const stored = await ctx.storage.read();
       if (stored) {
-        const record = JSON.parse(stored);
-        if (record.origin === origin && typeof record.token === "string")
-          existingToken = record.token;
+        const record2 = JSON.parse(stored);
+        if (record2.origin === origin && typeof record2.token === "string")
+          existingToken = record2.token;
       }
     } catch {
     }
@@ -49464,9 +50029,11 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
     let cookie;
     const flow = ctx.pendingCheckout;
     if (!ctx.loginOnly && !postPayBind && flow && flow.origin === origin) {
+      const flowLocale = flow.locale === "zh" || flow.locale === "en" ? flow.locale : locale;
+      const explicitFlowLoc = flowLocale !== locale ? flowLocale : void 0;
       const verifyAction = isEmail ? "email/verify" : "login";
       const verifyBody = isEmail ? { email: phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } } : { phone, code, ...cleanWxTx && { wechatTransactionId: cleanWxTx } };
-      const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, locale);
+      const loginRes = await checkoutPost(ctx.kit, flow.url, verifyAction, origin, verifyBody, flow.token, flow.cookie, flowLocale, explicitFlowLoc);
       if (!loginRes.ok) {
         if (loginRes.status === 401 || loginRes.status === 403 || loginRes.status === 404 && !hasWxTx || loginRes.status === 410) {
           if (ctx.pendingCheckout === flow)
@@ -49479,19 +50046,22 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
       checkoutUrl = flow.url;
       if (ctx.pendingCheckout === flow)
         ctx.pendingCheckout = void 0;
-      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, {}, token, cookie, locale).catch(() => null);
+      const piece = currentPiece(ctx);
+      const ordered = piece ? { piece: piece.key } : {};
+      const orderRes = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, piece ? { item: piece } : {}, token, cookie, flowLocale, explicitFlowLoc).catch(() => null);
       if (orderRes?.ok) {
         cookie = mergeCookies(cookie, orderRes);
         const orderData = await orderRes.json().catch(() => null);
         if (orderData && typeof orderData === "object") {
           if (orderData.active === true) {
-            ctx.cachedOrder = { at: Date.now(), origin, locale, result: { status: "active", state: ctx.current } };
+            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "active", state: ctx.current } };
           } else if (typeof orderData.qr === "string" && orderData.qr) {
             const qr2 = orderData.qr.startsWith("data:image/") ? orderData.qr : "data:image/png;base64," + orderData.qr;
             ctx.cachedOrder = {
               at: Date.now(),
+              ...ordered,
               origin,
-              locale,
+              locale: flowLocale,
               result: {
                 status: "qr",
                 qr: qr2,
@@ -49500,7 +50070,7 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
               }
             };
           } else if (typeof orderData.checkoutUrl === "string" && /^https:\/\//.test(orderData.checkoutUrl)) {
-            ctx.cachedOrder = { at: Date.now(), origin, locale, result: { status: "redirect", url: orderData.checkoutUrl } };
+            ctx.cachedOrder = { at: Date.now(), ...ordered, origin, locale: flowLocale, result: { status: "redirect", url: orderData.checkoutUrl } };
           }
         }
       }
@@ -49534,7 +50104,7 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
     } else if (!checkoutUrl) {
       return phoneFailure();
     }
-    const orderSaidActive = ctx.cachedOrder?.origin === origin && Date.now() - ctx.cachedOrder.at < 8e3 && ctx.cachedOrder.result.status === "active";
+    const orderSaidActive = !ctx.kit.config.pieces && ctx.cachedOrder?.origin === origin && Date.now() - ctx.cachedOrder.at < 8e3 && ctx.cachedOrder.result.status === "active";
     if (orderSaidActive)
       state.active = true;
     const localTx = await loadApplePurchase(ctx);
@@ -49543,7 +50113,7 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
         state.active = true;
       }
     }
-    if (!checkoutUrl && state.active !== true && await mustPayFirst(ctx)) {
+    if (!checkoutUrl && !paidForAnything(ctx, state) && await mustPayFirst(ctx)) {
       await rememberSignIn(ctx, phone);
       if (ctx.appleIap) {
         const cleanAccount = typeof state.account === "string" && state.account.trim() ? state.account.trim().slice(0, 64) : maskPhone(phone);
@@ -49599,9 +50169,9 @@ async function syncApplePurchase(ctx, tx) {
     let signedInToken;
     if (stored) {
       try {
-        const record = JSON.parse(stored);
-        if (record.origin === origin && typeof record.token === "string")
-          signedInToken = record.token;
+        const record2 = JSON.parse(stored);
+        if (record2.origin === origin && typeof record2.token === "string")
+          signedInToken = record2.token;
       } catch {
       }
     }
@@ -49644,10 +50214,10 @@ async function revokeApplePurchase(ctx, tx) {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
     const stored = await ctx.storage.read();
     if (stored) {
-      const record = JSON.parse(stored);
-      if (record.origin === origin && typeof record.token === "string") {
+      const record2 = JSON.parse(stored);
+      if (record2.origin === origin && typeof record2.token === "string") {
         if (txId && signedInfo) {
-          await bindApplePurchaseToToken(ctx, origin, record.token, {
+          await bindApplePurchaseToToken(ctx, origin, record2.token, {
             transactionId: txId,
             originalTransactionId: tx?.originalTransactionId ?? prevTx?.originalTransactionId ?? txId,
             signedTransactionInfo: signedInfo,
@@ -49726,6 +50296,14 @@ async function refundOrder(ctx) {
       return { ok: false, reason: "unavailable" };
     delete ctx.refundEligibleUntil;
     delete ctx.subscription;
+    if (ctx.kit.config.pieces) {
+      ctx.pieces = [];
+      const left = await entitlement(origin, token).then((answer2) => answer2.ok ? answer2.json() : null).catch(() => null);
+      if (left?.connected === true) {
+        ctx.pieces = readPieces(left.items);
+      }
+    }
+    ctx.ownsAll = false;
     await rememberProCheck(ctx, token, false);
     update(ctx, false, Boolean(ctx.current.connected), ctx.current.account, Boolean(ctx.current.signInAgain));
     return { ok: true, status: "refunded", state: ctx.current, ...amountFen !== void 0 && { amountFen } };
@@ -49768,20 +50346,21 @@ async function connect(ctx, mode, localeHint) {
   expectPurchase(ctx);
   const origin = billingOrigin(ctx.kit, ctx.getOrigin());
   const loc = clientLocale(ctx.kit, localeHint);
+  const piece = mode === "buy" ? pieceRequest(ctx) : {};
   const version = ctx.generation;
   let existingToken;
   try {
     const stored = await ctx.storage.read();
     if (stored) {
-      const record = JSON.parse(stored);
-      if (record.origin === origin && typeof record.token === "string")
-        existingToken = record.token;
+      const record2 = JSON.parse(stored);
+      if (record2.origin === origin && typeof record2.token === "string")
+        existingToken = record2.token;
     }
   } catch {
   }
   const create = (path, body) => accountLinkRequest(ctx.kit, origin, path, body, loc, existingToken);
   let legacy = false;
-  let response = await (mode === "restore" ? create("restore-connections", { product: ctx.kit.config.id }) : create("connections", { product: ctx.kit.config.id, mode, locale: loc }));
+  let response = await (mode === "restore" ? create("restore-connections", { product: ctx.kit.config.id }) : create("connections", { product: ctx.kit.config.id, mode, locale: loc, ...piece }));
   if (mode === "restore" && !ctx.loginOnly && response.status === 404) {
     legacy = true;
     response = await create("connections", { product: ctx.kit.config.id, mode, locale: loc });
@@ -49822,14 +50401,16 @@ async function connect(ctx, mode, localeHint) {
   });
   return url;
 }
-async function orderPro(ctx, localeHint) {
+async function orderPro(ctx, localeHint, options) {
   if (ctx.loginOnly)
     throw new Error("Only Yunfan account sign-in is available.");
   await hydrateSession(ctx);
   expectPurchase(ctx);
   const origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  const loc = clientLocale(ctx.kit, localeHint);
-  if (ctx.cachedOrder && ctx.cachedOrder.origin === origin && ctx.cachedOrder.locale === loc && Date.now() - ctx.cachedOrder.at < 8e3) {
+  const paymentLocale = options?.paymentLocale === "zh" || options?.paymentLocale === "en" ? options.paymentLocale : void 0;
+  const loc = paymentLocale ?? clientLocale(ctx.kit, localeHint);
+  const piece = pieceRequest(ctx);
+  if (ctx.cachedOrder && ctx.cachedOrder.piece === piece.item?.key && ctx.cachedOrder.origin === origin && ctx.cachedOrder.locale === loc && Date.now() - ctx.cachedOrder.at < 8e3) {
     const hit = ctx.cachedOrder.result;
     ctx.cachedOrder = void 0;
     if (ctx.current.pro)
@@ -49838,28 +50419,28 @@ async function orderPro(ctx, localeHint) {
     return hit;
   }
   const version = ctx.generation;
-  let record;
+  let record2;
   try {
     const stored = await ctx.storage.read();
     if (stored)
-      record = JSON.parse(stored);
+      record2 = JSON.parse(stored);
   } catch {
   }
-  if (record?.origin === origin && typeof record.token === "string") {
-    const rights = await entitlement(origin, record.token).catch(() => null);
+  if (record2?.origin === origin && typeof record2.token === "string") {
+    const rights = await entitlement(origin, record2.token).catch(() => null);
     if (rights?.ok) {
       const ent = await rights.json().catch(() => null);
-      if (ent && ent.active === true) {
+      if (ent && unlocks(ctx, ent)) {
         applyEntitlement(ctx, ent);
-        if (serverSaysPro(ctx, ent))
-          await rememberProCheck(ctx, record.token, true, ctx.current.account);
+        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
+          await rememberProCheck(ctx, record2.token, serverSaysPro(ctx, ent), ctx.current.account);
         schedule(ctx, 6e4);
         return { status: "active", state: ctx.current };
       }
     }
   }
   const requestOrder = async (checkoutUrl, token, cookie, persist) => {
-    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, {}, token, cookie, localeHint);
+    const res = await checkoutPost(ctx.kit, checkoutUrl, "order", origin, { ...options?.prepared && { prepared: true }, ...piece }, token, cookie, localeHint, paymentLocale);
     if (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 410)
       return null;
     if (!res.ok)
@@ -49882,8 +50463,11 @@ async function orderPro(ctx, localeHint) {
       if (rights?.ok) {
         const ent = await rights.json();
         applyEntitlement(ctx, ent);
-        if (serverSaysPro(ctx, ent))
-          await rememberProCheck(ctx, token, true, ctx.current.account);
+        if (serverSaysPro(ctx, ent) || ctx.pieces.length)
+          await rememberProCheck(ctx, token, serverSaysPro(ctx, ent), ctx.current.account);
+      } else if (piece.item) {
+        ctx.pieces = [...ctx.pieces, { ...piece.item, expiresAt: Date.now() + 24 * 60 * 6e4 }];
+        update(ctx, false, true, ctx.current.account);
       } else
         update(ctx, true, true, ctx.current.account);
       schedule(ctx, 6e4);
@@ -49905,18 +50489,21 @@ async function orderPro(ctx, localeHint) {
     }
     throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
   };
-  const existingCookie = record?.origin === origin && typeof record.cookie === "string" ? record.cookie : void 0;
-  if (record?.origin === origin && typeof record.checkoutUrl === "string" && typeof record.token === "string") {
-    const existing = await requestOrder(record.checkoutUrl, record.token, existingCookie, false);
-    if (existing)
-      return existing;
+  const existingCookie = record2?.origin === origin && typeof record2.cookie === "string" ? record2.cookie : void 0;
+  if (record2?.origin === origin && typeof record2.checkoutUrl === "string" && typeof record2.token === "string") {
+    const existing = await requestOrder(record2.checkoutUrl, record2.token, existingCookie, false);
+    if (existing) {
+      const mismatchedMethod = Boolean(paymentLocale) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
+      if (!mismatchedMethod)
+        return existing;
+    }
   }
-  const existingToken = record?.origin === origin && typeof record.token === "string" ? record.token : void 0;
+  const existingToken = record2?.origin === origin && typeof record2.token === "string" ? record2.token : void 0;
   const waiting = ctx.pendingCheckout;
   if (waiting && waiting.origin === origin && waiting.locale === loc && waiting.forToken === existingToken && Date.now() - (waiting.at ?? 0) < NEEDS_PHONE_REUSE_MS) {
     return { status: "needsPhone" };
   }
-  const flow = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint);
+  const flow = await createCheckoutFlow(ctx.kit, origin, existingToken, existingCookie, localeHint, paymentLocale);
   const ordered = await requestOrder(flow.url, flow.token, flow.cookie, true);
   if (ordered)
     return ordered;
@@ -49940,9 +50527,9 @@ async function readStoredToken(ctx, origin) {
     const stored = await ctx.storage.read();
     if (!stored)
       return void 0;
-    const record = JSON.parse(stored);
-    if (record.origin === origin && typeof record.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record.token)) {
-      return record.token;
+    const record2 = JSON.parse(stored);
+    if (record2.origin === origin && typeof record2.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record2.token)) {
+      return record2.token;
     }
   } catch {
   }
@@ -50085,7 +50672,20 @@ function createLicenseKit(config2) {
   const kit = {
     config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config2 },
     review: config2.review,
-    cachedOsLocale: void 0
+    cachedOsLocale: void 0,
+    sessionMemory: /* @__PURE__ */ new Map()
+  };
+  const live = /* @__PURE__ */ new Set();
+  const asked = (ctx) => {
+    if (ctx.disposed)
+      return;
+    live.delete(ctx);
+    live.add(ctx);
+  };
+  const count = (event) => {
+    const ctx = [...live].at(-1);
+    if (ctx)
+      track(ctx, event);
   };
   function licenseService(storage, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
     const ctx = createServiceContext(kit, storage, getOrigin, {
@@ -50097,8 +50697,10 @@ function createLicenseKit(config2) {
       codeOnlyEmail,
       appleIap
     });
-    return {
+    asked(ctx);
+    const service = {
       async state(options) {
+        asked(ctx);
         await (ctx.trial ??= startTrial(ctx));
         const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
         if (await sessionChangedElsewhere(ctx)) {
@@ -50106,7 +50708,8 @@ function createLicenseKit(config2) {
           ctx.retryAfter = 0;
         }
         if (Date.now() - ctx.lastCheck >= interval && Date.now() >= ctx.retryAfter)
-          await refresh(ctx);
+          await refresh(ctx, options?.fetchCatalog !== false);
+        followPiece(ctx);
         await parkUnpaidSession(ctx);
         await ctx.reviewCounting;
         if (options?.forUi && ctx.reviewDue && hasAccess(ctx.current)) {
@@ -50121,7 +50724,7 @@ function createLicenseKit(config2) {
         return ctx.current;
       },
       connect: (mode, localeHint) => connect(ctx, mode, localeHint),
-      orderPro: (localeHint) => orderPro(ctx, localeHint),
+      orderPro: (localeHint, options) => orderPro(ctx, localeHint, options),
       sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
       signInByPhone: (phone, code, localeHint, wechatTransactionId) => signInByPhone(ctx, phone, code, localeHint, wechatTransactionId),
       ...appleIap && {
@@ -50130,42 +50733,60 @@ function createLicenseKit(config2) {
       },
       cancelSubscription: () => cancelSubscription(ctx),
       refundOrder: () => refundOrder(ctx),
+      ...config2.pieces && {
+        async covers(piece) {
+          await service.state();
+          return ctx.ownsAll || Boolean(ctx.appleTx?.transactionId) || Boolean(coveredBy(ctx, ctx.pieces, piece));
+        }
+      },
       deactivate: () => deactivate(ctx),
       trialStartedNow: () => ctx.trialStartedNow === true,
       onChange(listener) {
         ctx.listeners.add(listener);
         return () => ctx.listeners.delete(listener);
       },
-      track: (event, count, hostHint) => track(ctx, event, count, hostHint),
+      track: (event, count2, hostHint) => track(ctx, event, count2, hostHint),
       flushTelemetry: () => flushTelemetry(ctx),
-      listFeedback: (hostHint, live) => listFeedback(ctx, hostHint, live),
+      listFeedback: (hostHint, live2) => listFeedback(ctx, hostHint, live2),
       getFeedback: (id, hostHint) => getFeedback(ctx, id, hostHint),
       submitFeedback: (input2, hostHint) => submitFeedback(ctx, input2, hostHint),
       replyFeedback: (id, input2, hostHint) => replyFeedback(ctx, id, input2, hostHint),
       storeReviewUrl: (hostHint) => storeReviewUrl(ctx, hostHint),
       dispose() {
         ctx.disposed = true;
+        live.delete(ctx);
         clearWaiting(ctx);
         clearTimeout(ctx.trialTimer);
         clearTimeout(ctx.timer);
         clearTimeout(ctx.telemetryTimer);
+        sendLastTelemetry(ctx);
         ctx.pendingEvents.clear();
         ctx.listeners.clear();
       }
     };
+    return service;
   }
   return {
     licenseService,
     fileSessionStorage: (path) => fileSessionStorage(kit, path),
     resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
     detectOsLocale: () => detectOsLocale(kit),
-    freeUses: (total) => createFreeUses({ envPrefix: config2.envPrefix, homeDir: config2.homeDir, ...total !== void 0 && { total } })
+    freeUses: (total) => createFreeUses({
+      envPrefix: config2.envPrefix,
+      homeDir: config2.homeDir,
+      ...total !== void 0 && { total },
+      onUse: () => count("free_use"),
+      onDenied: () => count("free_use_denied")
+    })
   };
 }
 
 // packages/kit-node/dist/account-routes.js
 var DEFAULT_MAX_BODY = 64 * 1024;
 var FEEDBACK_MAX_BODY = 3 * 1024 * 1024;
+
+// packages/kit-node/dist/stop.js
+var STOP_FRESH_MS = 3 * 6e4;
 
 // products/tutorreply/src/product.generated.ts
 var PRODUCT_CONFIG = {
@@ -50261,7 +50882,7 @@ function createAccount() {
   const prefix = slug.toUpperCase(), origin = () => process.env[prefix + "_BILLING_ORIGIN"] || YUNFAN_BILLING_ORIGIN;
   const kit = createLicenseKit({
     ...PRODUCT_CONFIG,
-    version: "0.1.0",
+    version: "0.1.2",
     envPrefix: prefix,
     defaultAmountFen: PRICE.fen,
     testHomeMarkers: ["yf-stem-test-"]
@@ -50287,7 +50908,7 @@ function createAccount() {
       kit: createPromoKit({
         app: slug,
         envPrefix: prefix,
-        version: "0.1.0",
+        version: "0.1.2",
         track: (e2) => current?.track?.(e2)
       }),
       origin,
@@ -50414,17 +51035,17 @@ async function main2() {
       };
     if (!["preview", "full", "demo"].includes(action))
       throw Error("Unsupported action");
-    const b3 = action === "demo" ? {} : JSON.parse((0, import_node_fs2.readFileSync)(0, "utf8"));
+    const b3 = action === "demo" ? {} : JSON.parse((0, import_node_fs3.readFileSync)(0, "utf8"));
     let size = 0;
     const files = (b3.files || []).map(({ path, slot }) => {
-      const file = (0, import_node_fs2.realpathSync)(path), local = (0, import_node_path5.relative)((0, import_node_fs2.realpathSync)("."), file), st2 = (0, import_node_fs2.lstatSync)(file);
+      const file = (0, import_node_fs3.realpathSync)(path), local = (0, import_node_path6.relative)((0, import_node_fs3.realpathSync)("."), file), st2 = (0, import_node_fs3.lstatSync)(file);
       size += st2.size;
-      if ((0, import_node_path5.isAbsolute)(path) || (0, import_node_path5.isAbsolute)(local) || local.startsWith("..") || !st2.isFile() || size > 32 * 1024 ** 2 || (0, import_node_path5.resolve)(path) !== file)
+      if ((0, import_node_path6.isAbsolute)(path) || (0, import_node_path6.isAbsolute)(local) || local.startsWith("..") || !st2.isFile() || size > 32 * 1024 ** 2 || (0, import_node_path6.resolve)(path) !== file)
         throw Error("Invalid selection");
       return {
         slot,
         name: local.replaceAll("\\", "/"),
-        data: (0, import_node_fs2.readFileSync)(file, "base64")
+        data: (0, import_node_fs3.readFileSync)(file, "base64")
       };
     });
     return await run(
