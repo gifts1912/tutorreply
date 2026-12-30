@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>云帆插件</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header id="bar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="9" fill="var(--accent)" />
+          <path d="M5 23L17 5V23Z" fill="#c3f8e3" />
+          <path d="M19 11L27 23H19Z" fill="#ffc787" /></svg
+        ><strong id="name"></strong>
+      </div>
+      <div id="account-slot"></div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">DEEPSEEK HARNESS　 /　 本机处理</div>
+          <h1></h1>
+          <p id="desc"></p>
+        </div>
+        <button id="sample">体验示例 ↗</button>
+      </div>
+      <div class="grid">
+        <section id="input">
+          <h2><i>01</i><span id="label"></span></h2>
+          <p id="hint"></p>
+          <textarea id="text" rows="6"></textarea>
+          <div id="inputs"></div>
+          <select id="option" hidden></select
+          ><button class="primary" id="run">生成免费预览　→</button
+          ><small>原件只读 · 合计 ≤ 32 MB · 完整结果 ¥39.9/年</small>
+        </section>
+        <section id="output">
+          <h2><i>02</i>结果复核<span id="badge">待导入</span></h2>
+          <p id="summary" role="status"></p>
+          <div id="results"></div>
+          <div id="actions"></div>
+          <div id="promo-slot" class="yf-promo-dock"></div>
+        </section>
+      </div>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

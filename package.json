@@ -1,0 +1,68 @@
+{
+  "name": "dsh-tutorreply",
+  "description": "Reviewer Replies & Revisions: Read Word comments, Compare revisions, Draft reviewer responses. Local processing in DeepSeek Harness. Review before exporting.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://github.com/gifts1912/tutorreply",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gifts1912/tutorreply.git"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "盲审意见回复",
+    "盲审",
+    "论文修改说明",
+    "导师批注",
+    "Word批注",
+    "审稿意见回复",
+    "修改说明表",
+    "论文返修",
+    "reviewer response",
+    "rebuttal",
+    "peer review",
+    "revision",
+    "word comments",
+    "docx",
+    "manuscript",
+    "revision letter",
+    "reviewer-response",
+    "peer-review",
+    "word-comments",
+    "revision-letter",
+    "deepseek-harness",
+    "dsh-plugin",
+    "local-first",
+    "tutorreply",
+    "dsh",
+    "dsh-bundle"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": "0.4.0-rc.2"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
